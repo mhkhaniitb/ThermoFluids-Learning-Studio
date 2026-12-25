@@ -33,7 +33,7 @@
   "description": "Predict heat-flow direction, apply fundamental heat-transfer laws and interpret signed rates, fluxes and energy balances across six missions.",
   "file": "heat-transfer/concepts/HT-G01.2-Follow-the-Heat.html",
   "scorm": "heat-transfer/scorm/HT-G01.2-Follow-the-Heat-SCORM-1.2.zip"
-  }
+  },
   {
     "id": "HT-G01",
     "title": "The Insulation Paradox",
