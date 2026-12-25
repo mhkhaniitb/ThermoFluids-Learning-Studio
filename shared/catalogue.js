@@ -13,7 +13,7 @@ function validateRegistry(data){
   if(!e||typeof e!=='object'||required.some(k=>!(k in e)))throw Error('Every entry must include all registry fields.');
   if(!Object.hasOwn(DOMAINS,e.domain)||!DOMAINS[e.domain].categories.includes(e.category))throw Error('Invalid domain or category: '+e.id);
   const pre=DOMAINS[e.domain].prefix+'-'+(e.category==='labs'?'VL':'G');
-  if(typeof e.id!=='string'||!new RegExp('^'+pre+'[0-9]{2,}$').test(e.id)||ids.has(e.id))throw Error('Invalid or duplicate ID: '+e.id);
+  if(typeof e.id!=='string'||!new RegExp('^'+pre+'[0-9]{2,}'+(e.category==='concepts'?'(?:[.][1-9][0-9]*)?':'')+'$').test(e.id)||ids.has(e.id))throw Error('Invalid or duplicate ID: '+e.id);
   ids.add(e.id);
   for(const k of ['title','version','description','file','scorm'])if(typeof e[k]!=='string')throw Error('Invalid '+k+': '+e.id);
   if(!e.title.trim()||!Number.isInteger(e.order)||e.order<0||!Object.hasOwn(STATUS,e.status))throw Error('Invalid title, order or status: '+e.id);
