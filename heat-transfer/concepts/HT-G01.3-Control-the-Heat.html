@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>HT-G01.3 · Control the Heat</title>
+<style>*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--font)}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.3vw,40px);letter-spacing:-.035em;line-height:1.15;font-weight:720}h2{font-size:21px;letter-spacing:-.02em}h3{font-size:16px}p{color:var(--muted)}button,input,select{font:inherit;border:1px solid var(--boundary);border-radius:9px;padding:9px 12px;background:var(--surface);color:var(--ink)}button{cursor:pointer;font-weight:650}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.topinner{max-width:1536px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 28px}.brand{font-size:15px;font-weight:700;letter-spacing:.015em}.brand span{display:block;font-size:12px;font-weight:500}.topactions{display:flex;flex-wrap:wrap;gap:8px}.topactions button{font-size:12px;padding:8px 10px}.shell{max-width:1536px;margin:auto;padding:24px 28px 44px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}.eyebrow{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-bottom:7px}.subtitle{margin-top:6px}.mode-switch{display:flex;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;flex-shrink:0}.mode-switch button{border:none;padding:10px 15px;border-radius:8px;color:var(--muted)}.mission-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 18px}.missionnav{text-align:left;padding:10px 12px;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:13px}.missionnav .num{font-size:11px;padding:3px 6px;border:1px solid var(--boundary);border-radius:6px;align-self:flex-start}.missionnav small{display:block;color:var(--muted);font-size:11px}.missionnav.active{border:2px solid var(--teal);padding:9px 11px}.subcases{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.subcases button[aria-pressed=true]{background:var(--teal2);border:2px solid var(--teal)}.brief{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brief p{margin-top:6px;max-width:850px}.badge{border-radius:20px;padding:5px 10px;white-space:nowrap;font-size:12px;font-weight:650}.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);gap:16px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:17px;min-width:0}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.panelhead h2{font-size:18px}.diagram-wrap{border:1px solid var(--line);border-radius:10px;overflow:hidden}.diagram-wrap svg{display:block;width:100%;height:auto;font-family:var(--font)}.parameters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.param{border-radius:8px;background:var(--subtle);padding:10px;min-width:0}.param label,.field label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:4px}.param input{width:100%;min-width:0;padding:7px;font-weight:650}.param strong{font-size:18px;display:block;font-variant-numeric:tabular-nums}.param small{font-size:11px;color:var(--muted)}.assumption{font-size:12px;line-height:1.5;color:var(--muted);margin:13px 0 0}.qset{display:grid;gap:13px}.field{display:grid;gap:5px}.field>label{color:var(--ink);font-size:14px}.field select,.field input{width:100%;max-width:100%;min-width:0}.number{display:grid;grid-template-columns:1fr minmax(90px,auto);gap:8px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px;align-items:center}.primary{font-weight:750}.quiet{font-size:12px;color:var(--muted)}.result{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--subtle)}.result h3{margin-bottom:7px}.result .metric{background:var(--surface);border:1px solid var(--line);padding:12px;border-radius:8px;margin:9px 0}.metric strong{font-size:24px;color:var(--teal);font-variant-numeric:tabular-nums}.calculation{overflow-wrap:anywhere;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink)}.criterion{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:10px 0;border-top:1px solid var(--line)}.criterion p{grid-column:1/-1;font-size:13px;overflow-wrap:anywhere}.notice{padding:10px 12px;border-radius:8px;margin-bottom:12px}.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.score-grid div{background:var(--subtle);padding:12px;border-radius:9px}.score-grid strong{display:block;font-size:26px}.score-grid span{font-size:12px;color:var(--muted)}.review-row{display:flex;gap:12px;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}.review-row p{font-size:13px}.source{margin-top:22px;font-size:12px;color:var(--muted)}.invalid{color:var(--red);font-weight:650;font-size:13px}.equations{display:grid;gap:6px;margin-top:8px;color:var(--ink);font-size:13px}.coverage{margin:0 0 10px;color:var(--muted);font-size:13px}summary{cursor:pointer;font-weight:650;color:var(--ink)}details{margin-top:14px}.diagram-caption{font-size:12px;color:var(--muted);margin:6px 0}.review-detail{margin-top:5px}.result .warn{color:var(--amber)}.result .good{color:var(--teal)}.field input:disabled,.field select:disabled{opacity:.85}.statusline{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:1000px){.mission-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.topinner{padding:13px 15px;flex-direction:column;align-items:flex-start;gap:10px}.shell{padding:15px 12px 28px}.hero{flex-direction:column;align-items:flex-start;gap:12px}.mode-switch{width:100%}.mode-switch button{flex:1;padding:9px}.work{grid-template-columns:1fr}.brief{flex-direction:column;align-items:flex-start;gap:8px}.panel{padding:14px}.mission-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.score-grid{grid-template-columns:1fr 1fr 1fr}.score-grid strong{font-size:20px}}@media(max-width:380px){.parameters{grid-template-columns:1fr}.score-grid{grid-template-columns:1fr}.number{grid-template-columns:1fr}.theme-control{white-space:normal}}
+
+[hidden]{display:none!important}.param .param-label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:4px}
+.mission-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.design-grid{display:grid;grid-template-columns:minmax(250px,.90fr) minmax(330px,1.15fr) minmax(260px,.9fr);gap:16px;align-items:start}.control-card{border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0;background:var(--subtle)}.control-card label{font-size:13px;font-weight:700;display:block;margin-bottom:5px}.control-card select{width:100%;min-width:0}.control-card small{color:var(--muted);font-size:12px}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}.metric-grid>div{border:1px solid var(--line);border-radius:8px;padding:9px;background:var(--surface);min-width:0}.metric-grid strong{font-size:20px;display:block;color:var(--ink);font-variant-numeric:tabular-nums}.metric-grid span{font-size:12px;color:var(--muted);display:block}.comparison{border:1px solid var(--line);padding:9px 10px;border-radius:8px;background:var(--subtle);font-size:13px;margin-bottom:10px}.comparison.pending{border:2px dashed var(--amber);color:var(--amber)}.status-checks{display:grid;gap:5px;margin:10px 0;font-size:13px}.status-checks strong{color:var(--teal)}.status-checks .warn{color:var(--amber)}.tablewrap{overflow-x:auto;margin-top:10px}.tablewrap table{border-collapse:collapse;width:100%;font-size:12px;text-align:right}.tablewrap td,.tablewrap th{border-bottom:1px solid var(--line);padding:6px;white-space:nowrap}.tablewrap th{color:var(--muted)}.tablewrap td:first-child,.tablewrap th:first-child{text-align:left}.chart{margin-top:12px;background:var(--diagram);border-radius:9px;border:1px solid var(--line);overflow:hidden}.chart svg{width:100%;height:auto;display:block}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:8px 0}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:20px;border-top:3px solid var(--air)}.legend .rad{border-top:3px dashed var(--target)}.draft-note{font-size:12px;color:var(--amber);font-weight:650}.constraint-list{padding-left:18px;margin:7px 0;font-size:13px}.resource{padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin-top:12px}.resource strong{font-size:20px;color:var(--teal)}.outcome{font-size:13px;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}.mode-note{margin-bottom:12px}.previewlabel{display:block;font-size:12px;color:var(--muted);margin:8px 0}.chart-caption{font-size:12px;color:var(--muted);margin-top:6px}
+@media(max-width:1200px){.design-grid{grid-template-columns:minmax(230px,.9fr) minmax(300px,1.1fr)}.design-grid>.response{grid-column:1/-1}}@media(max-width:760px){.design-grid{grid-template-columns:1fr}.design-grid>.response{grid-column:auto}.mission-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.missionnav{padding:8px;font-size:12px}.missionnav.active{padding:7px}}@media(max-width:440px){.mission-strip{grid-template-columns:1fr}.metric-grid{grid-template-columns:1fr 1fr}}
+.sliderhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.sliderhead label{margin:0;font-size:12px;font-weight:650}.sliderhead output{font-size:17px;font-weight:750;color:var(--teal);font-variant-numeric:tabular-nums}.designslider,body.game input[type=range]{width:100%;display:block;margin:8px 0;padding:0;touch-action:pan-y;cursor:pointer}.limits{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.control-card small{display:block;margin-top:7px}.metertrack{height:14px;border-radius:8px;background:var(--subtle);border:1px solid var(--boundary);position:relative;margin:8px 0 3px;overflow:hidden}.meterfill{display:block;background:var(--teal);height:100%}.meterfill.over{background:var(--amber)}.metertrack i{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);z-index:1}.heroMetric{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.heroMetric strong{font-size:26px;font-variant-numeric:tabular-nums;color:var(--teal)}.heroMetric span{font-size:13px;color:var(--muted)}.experiments{margin-top:16px}.evidence{background:var(--subtle);padding:12px;border-radius:8px;margin:8px 0}.evidence-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}.good{color:var(--teal)!important}.warn{color:var(--amber)!important}.best{padding:10px;background:var(--teal2);border-radius:8px;margin-top:9px;font-size:13px}.best button{margin-left:7px}.small{font-size:12px;padding:5px 8px;min-height:30px}.experiments .chart{max-width:620px}.resource .sliderhead strong{font-size:18px}.param input[type=range]{margin:5px 0}.badge.good{background:var(--teal2)}.badge.warn{background:var(--amber2)}
+</style>
+<style data-shared-design="themes.css">
+/* Shared design tokens: use these in future games and virtual laboratories. */
+:root {
+ color-scheme: light;
+ --ink:#18313b;--muted:#536b75;--line:#d9e4e5;--paper:#f3f7f7;
+ --white:#fff;--surface:#fff;--subtle:#edf4f3;--teal:#005f99;
+ --teal2:#e6f1fa;--teal-lite:var(--teal2);--amber:#964600;--amber2:#fff3e0;
+ --blue:#005f99;--blue2:#e8f3fc;--red:#964600;
+ --header:#16343b;--header-text:#f6fbfa;--header-muted:#b9d1d4;
+ --action:#005f99;--on-action:#fff;--focus:#005f99;--graph-grid:#dce5e7;
+ --graph-axis:#546975;--diagram:#f4f8f8;--r:16px;
+ --boundary:#627584;--core:#184c78;--core-text:#fff;--coat:#f4d5a0;--hatch:#805013;--diagram-stroke:#263b49;
+ --air:#005f99;--curve:#005f99;--reference:#495762;--target:#964600;--critical:#005f99;--breakeven:#964600;--point:#182c3e;
+ --hero-air:#c4e5ff;--hero-outline:#fff;--hero-coat:#f4d5a0;--hero-hatch:#805013;
+ --shadow:0 4px 22px #16353b0a;--font:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme="engineering"] {
+ color-scheme:dark;
+ --ink:#e5edf6;--muted:#b1c0d1;--line:#34475d;--paper:#101923;
+ --white:#182533;--surface:#182533;--subtle:#203145;--teal:#a5d8ff;
+ --teal2:#203a55;--amber:#ffbf79;--amber2:#432d1c;--blue:#a5d8ff;
+ --blue2:#203a55;--red:#ffbf79;--header:#0b141e;--header-text:#e5edf6;
+ --header-muted:#b1c0d1;--action:#a5d8ff;--on-action:#102438;--focus:#a5d8ff;
+ --graph-grid:#304359;--graph-axis:#91a7bc;--diagram:#111e2d;--r:8px;
+ --boundary:#a2b4c6;--core:#295477;--core-text:#fff;--coat:#f1c789;--hatch:#71451a;--diagram-stroke:#e5edf6;
+ --air:#a5d8ff;--curve:#a5d8ff;--reference:#b1c0d1;--target:#ffbf79;--critical:#a5d8ff;--breakeven:#ffbf79;--point:#fff;
+ --hero-air:#c4e5ff;--hero-outline:#fff;--hero-coat:#f1c789;--hero-hatch:#71451a;
+ --shadow:0 6px 22px #0002;
+}
+:root[data-theme="classroom"] {
+ color-scheme:light;
+ --ink:#202735;--muted:#454e5d;--line:#ccd1d9;--paper:#faf8f3;
+ --white:#fff;--surface:#fff;--subtle:#f0ede5;--teal:#244eb0;
+ --teal2:#e9efff;--amber:#99480c;--amber2:#fff0d8;--blue:#2459b6;
+ --blue2:#e9efff;--red:#99480c;--header:#233760;--header-text:#fff;
+ --header-muted:#dce5fb;--action:#244eb0;--on-action:#fff;--focus:#244eb0;
+ --graph-grid:#dce0e6;--graph-axis:#6d7788;--diagram:#f7f5ee;--r:12px;
+ --boundary:#5b6677;--core:#233760;--core-text:#fff;--coat:#f4d5a0;--hatch:#805013;--diagram-stroke:#202735;
+ --air:#244eb0;--curve:#244eb0;--reference:#454e5d;--target:#99480c;--critical:#244eb0;--breakeven:#99480c;--point:#202735;
+ --hero-air:#dce5fb;--hero-outline:#fff;--hero-coat:#f4d5a0;--hero-hatch:#805013;
+ --shadow:none;
+}
+:root[data-theme="monochrome"] {
+ color-scheme:light;
+ --ink:#171717;--muted:#444;--line:#c3c3c3;--paper:#f5f5f5;--white:#fff;--surface:#fff;--subtle:#eee;
+ --teal:#222;--teal2:#e9e9e9;--amber:#333;--amber2:#ececec;--blue:#222;--blue2:#e9e9e9;--red:#222;
+ --header:#202020;--header-text:#fff;--header-muted:#e5e5e5;--action:#222;--on-action:#fff;--focus:#111;
+ --graph-grid:#ddd;--graph-axis:#555;--diagram:#fafafa;--r:8px;--shadow:none;
+ --boundary:#555;--core:#353535;--core-text:#fff;--coat:#ddd;--hatch:#555;--diagram-stroke:#222;
+ --air:#333;--curve:#171717;--reference:#555;--target:#333;--critical:#222;--breakeven:#333;--point:#111;
+ --hero-air:#eee;--hero-outline:#fff;--hero-coat:#ddd;--hero-hatch:#555;
+}
+html body{background:var(--paper);color:var(--ink);font-family:var(--font)}
+.theme-control{display:flex;gap:7px;align-items:center;white-space:nowrap;font-size:12px;font-weight:650}
+.theme-control select{font:inherit;width:auto;max-width:100%;padding:7px 9px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.theme-control select:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[data-theme="engineering"] .theme-control select{border-color:var(--graph-axis)}
+/* Catalogue */
+body.catalogue header,body.catalogue .feature,body.catalogue .upcoming article{background:var(--surface)}
+body.catalogue .head{flex-wrap:wrap}
+body.catalogue .head nav{align-items:center;flex-wrap:wrap}
+body.catalogue .hero{background:var(--header);color:var(--header-text)}
+body.catalogue .hero p,body.catalogue .hero figure,body.catalogue .kicker{color:var(--header-muted)}
+body.catalogue .feature-visual,body.catalogue .edu{background:var(--subtle);border-color:var(--line)}
+body.catalogue .badge{color:var(--teal);background:var(--teal2)}
+body.catalogue .badge .dot{background:var(--teal)}
+body.catalogue .cta{background:var(--action);color:var(--on-action);border-color:var(--action)}
+body.catalogue .cta:hover{filter:brightness(.92)}
+body.catalogue .cta.secondary{background:var(--surface);color:var(--teal);border-color:var(--line)}
+body.catalogue .hero .cta{background:var(--action);color:var(--on-action);border-color:var(--action)}
+body.catalogue .feature,body.catalogue .upcoming article,body.catalogue .edu{box-shadow:var(--shadow)}
+/* Shared game surfaces */
+body.game header.top{background:var(--header);color:var(--header-text)}
+body.game .brand span{color:var(--header-muted)}
+body.game .topactions button{color:var(--header-text)}
+body.game .panel,body.game .brief,body.game .mode-switch,body.game .missionnav .num,
+body.game dialog,body.game button,body.game input,body.game select,body.game textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}
+body.game .topactions button{background:transparent;border-color:var(--graph-axis);color:var(--header-text)}
+body.game .topactions .theme-control{color:var(--header-text)}
+body.game .primary,body.game .dark,body.game .mode-switch button.active{background:var(--action);border-color:var(--action);color:var(--on-action)}
+body.game .missionnav.active,body.game .phase button.active{background:var(--teal2);border-color:var(--teal)}
+body.game .missionnav .num,body.game .phase button.active{color:var(--teal)}
+body.game .target,body.game .geom div,body.game .resultnote,body.game .pending,body.game .feedback,body.game .badge,body.game .log th{background:var(--subtle)}
+body.game .badge.blue{background:var(--blue2);color:var(--blue)}
+body.game .badge.good,body.game .resultnote.good,body.game .feedback.good,body.game .completed{background:var(--teal2);color:var(--teal)}
+body.game .badge.warn,body.game .resultnote.warn,body.game .feedback.warn,body.game .notice{background:var(--amber2);color:var(--amber)}
+body.game .metric.primarymetric{background:var(--teal2);border-color:var(--line)}
+body.game .diagram-wrap{background:var(--diagram);border-color:var(--line)}
+body.game #toast{background:var(--header);color:var(--header-text)}
+body.game .button.danger,body.game button.danger{color:var(--red)}
+body.game .theme-control select{background:var(--surface);color:var(--ink);border-color:var(--line)}
+body.game .topactions{align-items:center}
+body.game .missionnav,body.game .panel,body.game .brief{box-shadow:var(--shadow)}
+body.game button:not(:disabled):hover{border-color:var(--teal)}
+:root[data-theme="classroom"] body.game{font-size:16px}
+:root[data-theme="classroom"] body.game .panelhead h2{font-size:19px}
+:root[data-theme="classroom"] body.game .chart{height:260px}
+:root[data-theme="classroom"] body.game .diagram-wrap canvas{height:300px}
+:root[data-theme="classroom"] body.catalogue .hero h1{letter-spacing:-.035em}
+@media(max-width:760px){.theme-control{flex-wrap:wrap}body.catalogue .head nav{row-gap:10px}}
+
+/* Accessibility: colour is supplementary, never the sole encoding. */
+body.game button,body.game input:not([type=radio]):not([type=range]),body.game select,
+body.game textarea,body.game .choice span,body.game .theme-control select,
+body.catalogue .theme-control select,body.catalogue .cta.secondary{border-color:var(--boundary)}
+body.game .topactions button{border-color:var(--header-muted)}
+body.game .topactions .theme-control select{border-color:var(--boundary)}
+body.game .missionnav.active,body.game .phase button.active,body.game .choice input:checked + span{outline:2px solid var(--teal);outline-offset:-3px;font-weight:750}
+body.game .choice input:checked + span::after{content:" ✓";font-weight:800}
+body.game .choice input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
+body.game .mode-switch button.active{box-shadow:inset 0 -3px var(--on-action)}
+body.game .topactions button:focus-visible,body.catalogue .hero a:focus-visible{outline-color:var(--header-text)}
+body.game input[type=range]{appearance:none;background:transparent;height:24px;border:0}
+body.game input[type=range]::-webkit-slider-runnable-track{background:var(--surface);border:1px solid var(--boundary);border-radius:8px;height:8px}
+body.game input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--action);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--boundary);width:18px;height:18px;border-radius:50%;margin-top:-6px}
+body.game input[type=range]::-moz-range-track{background:var(--surface);border:1px solid var(--boundary);border-radius:8px;height:7px}
+body.game input[type=range]::-moz-range-thumb{background:var(--action);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--boundary);width:15px;height:15px;border-radius:50%}
+body.game .s-hot{background:var(--core);border:1px solid var(--diagram-stroke);width:13px;height:13px;border-radius:50%}
+body.game .s-ins,.res-conduction{background:repeating-linear-gradient(135deg,var(--coat) 0 4px,var(--hatch) 4px 6px);border:1px solid var(--boundary)}
+body.game .s-conv{background:none;color:var(--air);font-size:16px;line-height:1;width:auto;height:auto}
+body.game .res-convection{background:var(--air)}
+body.game .bar{height:15px;border:1px solid var(--boundary)}
+body.game .temperature{background:linear-gradient(90deg,#222,#868686,#ddd);border:1px solid var(--boundary)}
+body.game .inscol{color:var(--amber)}
+body.game .convcol{color:var(--blue)}
+body.game .feedback.good{border-left:4px solid var(--teal)}
+body.game .feedback.warn{border-left:4px dashed var(--amber)}
+body.game .error:not(:empty){border-left:3px solid var(--red);padding-left:7px;font-weight:650}
+.chart-key{display:inline-block;flex:none;width:24px;height:10px;position:relative;vertical-align:middle}
+.chart-key::after{content:"";display:block;position:absolute;left:0;right:0;top:4px;border-top:2px solid var(--curve)}
+.chart-key.reference::after{border-top:2px dashed var(--reference)}
+.chart-key.target::after{border-top:3px double var(--target)}
+.chart-key.critical::after{border-top:2px dotted var(--critical)}
+.chart-key.breakeven::after{border-top:2px dashed var(--breakeven)}
+.chart-key.point::after,.chart-key.trial::after{left:8px;right:auto;top:0;width:9px;height:9px;border:2px solid var(--point);border-radius:50%;background:var(--point)}
+.chart-key.trial::after{background:var(--surface);border-radius:1px}
+body.game .data-details{margin-top:12px}
+body.game .data-details summary{cursor:pointer;font-weight:650;color:var(--ink)}
+body.game .data-details table{width:100%;border-collapse:collapse;font-size:12px}
+body.game .data-details th,body.game .data-details td{text-align:right;padding:4px;border-bottom:1px solid var(--line)}
+body.game .data-details th:first-child,body.game .data-details td:first-child{text-align:left}
+:root[data-theme="monochrome"] body.game .chart{height:260px}
+@media(forced-colors:active){body.game .choice input:checked+span,body.game .missionnav.active,body.game .phase button.active{outline:3px solid Highlight}body.game .mode-switch button.active{border:2px solid Highlight}}
+body.catalogue .hero .cta{border-color:var(--header-text)}
+.chart-key.target::after{border:0;height:2px;background:repeating-linear-gradient(90deg,var(--target) 0 9px,transparent 9px 12px,var(--target) 12px 14px,transparent 14px 17px)}
+.chart-key.breakeven::after{border:0;height:2px;background:repeating-linear-gradient(90deg,var(--breakeven) 0 9px,transparent 9px 13px)}
+body.game .mode-switch button.active{border-color:var(--action)}
+body.game .choice span{min-height:38px}
+/* A draft is a geometric preview, not a new experiment. */
+body.game .design-comparison{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+body.game .design-comparison>div{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--subtle)}
+body.game .design-comparison span{font-size:12px;color:var(--muted);display:block}
+body.game .design-comparison strong{font-size:18px;font-variant-numeric:tabular-nums;display:block}
+body.game .design-comparison.is-pending>div:nth-child(2){border:2px solid var(--boundary);padding:7px 9px}
+body.game .design-comparison p{grid-column:1/-1;font-weight:600;font-size:12px;color:var(--ink);margin:0}
+body.game .design-comparison.is-pending p{border-left:3px dashed var(--amber);padding-left:8px}
+body.game .response-context{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.4}
+body.game .temp-label{margin-top:12px;font-weight:650}
+body.game .previous-outline{width:15px;height:15px;border:2px dashed var(--point);border-radius:50%;display:inline-block}
+</style>
+</head><body class="game">
+<header class="top"><div class="topinner"><div class="brand">Heat Transfer Engineering Games <span>HT-G01.3 · Fundamentals · Interface V0.2</span></div><div class="topactions"><label class="theme-control" for="themePicker">Appearance <select id="themePicker"><option value="laboratory">Accessible Laboratory</option><option value="engineering">Accessible Engineering</option><option value="classroom">High-Contrast Classroom</option><option value="monochrome">Monochrome</option></select></label><button id="help">How to play</button><button id="resetGame">Reset game</button></div></div></header>
+<main class="shell"><section class="hero"><div><div class="eyebrow">Thermal engineering laboratory</div><h1>Control the Heat</h1><p class="subtitle">Predict. Test a thermal design. Meet the engineering objective.</p></div><nav class="mode-switch" aria-label="Activity mode"><button data-mode="explore">Explore</button><button data-mode="challenge">Challenge</button><button data-mode="review">Review</button></nav></section>
+<nav class="mission-strip" id="missions" aria-label="Engineering missions"></nav><div id="main"></div><p id="storageStatus" class="statusline" role="status"></p><p class="source">Based on fundamental laws in Sukhatme, <em>A Textbook on Heat Transfer</em>, Chapter 1. Original illustrative scenarios; no experimental or CFD data. Numerical results use the stated idealised models.</p></main>
+<dialog id="helpDialog" aria-labelledby="helpTitle" style="max-width:min(540px,92vw);border-radius:var(--r);padding:23px"><h2 id="helpTitle">How to play</h2><p style="margin-top:10px">Explore three missions with live slider-driven responses; record experiments to compare designs. In Challenge, environmental conditions are fixed. Estimate the first result with the forecast slider before testing. Compare two designs differing by at least two slider steps in only one variable; each isolated comparison earns five points. Test and refine as often as needed. Submit only a tested design satisfying the thermal requirement and resource budget. Each mission is worth 100 points: forecast 15, experimental evidence 15, feasibility 40, efficiency 30. Efficiency compares the submitted objective with the best feasible design on the fine slider lattice. Reset clears V0.2 challenge progress. Resource points are illustrative, not actual costs or fan power.</p><div class="actions"><button class="primary" id="closeHelp">Close</button></div></dialog>
+<script data-shared-design="themes.js">
+/* Shared appearance preferences; independent of game progress and assessment. */
+(function(){
+ const key='heat-transfer-games-theme-v1';
+ const valid=['laboratory','engineering','classroom','monochrome'];
+ let current='laboratory';
+ try{const stored=localStorage.getItem(key);if(valid.includes(stored))current=stored}catch{}
+ const root=document.documentElement;
+ root.dataset.theme=current;
+ window.htColor=function(name){return getComputedStyle(root).getPropertyValue('--'+name).trim()};
+ window.htMark=function(ctx,x,y,type,r,color){
+  ctx.save();ctx.beginPath();ctx.lineWidth=2;ctx.strokeStyle=color;ctx.fillStyle=color;
+  if(type==='square'){ctx.rect(x-r,y-r,2*r,2*r);ctx.fillStyle=window.htColor('surface');ctx.fill();ctx.stroke()}
+  else{ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();ctx.strokeStyle=window.htColor('surface');ctx.stroke()}
+  ctx.restore();
+ };
+ function connect(){
+  const picker=document.getElementById('themePicker');
+  if(!picker)return;
+  picker.value=current;
+  picker.addEventListener('change',()=>{
+   if(!valid.includes(picker.value))return;
+   current=picker.value;root.dataset.theme=current;
+   try{localStorage.setItem(key,current)}catch{}
+   window.dispatchEvent(new Event('resize')); // redraw responsive canvas illustrations
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',connect);else connect();
+})();
+</script>
+<script>"use strict";
+const SIGMA=5.670374419e-8,K=273.15;
+const choice=(values,costs,names=[])=>values.map((v,i)=>({v,cost:costs[i],name:names[i]||String(v)}));
+const areas=choice([.25,.4,.6,.8],[1,3,5,8]);
+const hs=choice([5,12,25,40],[1,3,6,10],["Passive","Low airflow","Medium airflow","High airflow"]);
+const emis=choice([.1,.5,.9],[3,1,2],["Low emissivity","Medium emissivity","High emissivity"]);
+const missions=[
+ {id:"electronics",title:"Cool the Instrument",kind:"cool",brief:"An internally heated instrument must remain below its maximum surface temperature. Choose area, airflow and finish. Meet the thermal requirement at the lowest resource cost.",ctx:{P:120,Ta:25,Tr:25},target:55,budget:13,area:areas,h:hs,e:emis,start:[0,0,1],prediction:"At fixed area and finish, if the surface is hotter than the air, what happens when h increases?",pred:["Equilibrium surface temperature increases.","Equilibrium surface temperature decreases.","Equilibrium temperature cannot change."],pc:1,explain:"Why can several designs meet the same temperature limit?",exp:["The heat generation changes with the choice of finish.","Greater area, convection or net outward radiation can each improve heat rejection.","The air and surface must always have the same temperature."],ec:1,why:"At fixed P the equilibrium adjusts until outward convection plus radiation equals P. Improving outward heat rejection lowers the required surface temperature.",controls:{P:[80,120,160,200],Ta:[20,25,30,35],Tr:[20,25,35,45]}},
+ {id:"hot",title:"Inside a Hot Enclosure",kind:"cool",brief:"The surrounding enclosure is hotter than the allowable surface temperature. Cool the instrument using cooler air while managing incident radiation. Meet the temperature limit within budget at minimum resource cost.",ctx:{P:100,Ta:35,Tr:95},target:60,budget:15,area:areas,h:hs,e:emis,start:[0,0,2],prediction:"At the target surface temperature, the radiative surroundings are hotter. What happens if emissivity decreases?",pred:["The magnitude of inward net radiation decreases.","The surroundings become cooler.","Radiation is always outward and increases."],pc:0,explain:"Why can a low-emissivity finish help in this enclosure?",exp:["It changes the air's specific heat.","It prevents all convection.","If the surface is cooler than the surroundings, net radiation is inward; reducing emissivity reduces that heat gain."],ec:2,why:"Convection can carry heat out while radiation carries heat in. Their signed sum, not their magnitudes added blindly, must equal the internal power.",controls:{P:[60,100,140,180],Ta:[25,30,35,40],Tr:[80,95,110,125]}},
+ {id:"retention",title:"Keep the Heat",kind:"retain",brief:"A temperature-controlled thermal store is held at a prescribed surface temperature. Limit the required heater power while respecting the resource budget. Select an enclosure area, convection level and finish.",ctx:{Ts:65,Ta:20,Tr:20},target:180,budget:11,area:choice([.25,.4,.6,.8],[3,2,1,1]),h:choice([3,6,10,15],[7,4,2,1],["Highly protected","Protected","Moderate exposure","Exposed"]),e:choice([.1,.5,.9],[4,2,1],["Low emissivity","Medium emissivity","High emissivity"]),start:[3,3,2],prediction:"With surface temperature held fixed above ambient, what happens to heater power if h decreases?",pred:["Required heating power increases.","Required heating power is unchanged.","Required heating power decreases."],pc:2,explain:"Why does this mission prescribe temperature rather than heating power?",exp:["The heater must replace the net outward loss to maintain the specified temperature.","Temperature never depends on heat transfer.","The heater power is always equal to emissivity."],ec:0,why:"The imposed surface temperature remains fixed. The required heater input equals net outward heat loss; a smaller loss reduces the energy required over time.",controls:{Ts:[50,65,80,95],Ta:[10,20,30,40],Tr:[10,20,30,40]}}
+];
+function heatParts(A,h,e,Ts,Ta,Tr){
+ if(![A,h,e,Ts,Ta,Tr].every(Number.isFinite)||A<=0||h<0||e<0||e>1||Math.min(Ts,Ta,Tr)<0)throw Error("Invalid thermal parameters");
+ let conv=A*h*(Ts-Ta),rad=A*e*SIGMA*(Ts-Tr)*(Ts+Tr)*(Ts*Ts+Tr*Tr);
+ return {conv,rad,total:conv+rad};
+}
+function equilibrium(A,h,e,P,Ta,Tr){
+ if(![A,h,e,P,Ta,Tr].every(Number.isFinite)||A<=0||h<0||e<0||e>1||P<0||Math.min(Ta,Tr)<=0)return {ok:false,reason:"Invalid physical inputs."};
+ if(h===0&&e===0)return {ok:false,reason:P>0?"No heat rejection mechanism: no steady equilibrium.":"No unique equilibrium: every temperature satisfies zero exchange."};
+ const f=T=>heatParts(A,h,e,T,Ta,Tr).total-P;
+ let lo=0,hi=Math.max(Ta,Tr,300);while(f(hi)<0&&hi<1e6)hi*=2;
+ if(f(hi)<0||!Number.isFinite(f(hi)))return {ok:false,reason:"Equilibrium outside the supported temperature range."};
+ for(let j=0;j<100;j++){let mid=(lo+hi)/2;if(f(mid)>0)hi=mid;else lo=mid;if(hi-lo<1e-9)break}
+ const T=(lo+hi)/2,parts=heatParts(A,h,e,T,Ta,Tr),residual=parts.total-P;
+ if(!Number.isFinite(T)||Math.abs(residual)>Math.max(1e-6,Math.abs(P)*1e-9))return {ok:false,reason:"Energy-balance convergence check failed."};
+ return {ok:true,T,parts,residual};
+}
+function validDesign(m,d){return Array.isArray(d)&&d.length===3&&d.every((n,i)=>Number.isInteger(n)&&n>=0&&n<[m.area,m.h,m.e][i].length)}
+function validCtx(m,c){return c&&Object.keys(m.ctx).every(k=>m.controls[k].includes(c[k]))}
+function evaluate(m,d,c=m.ctx){
+ if(!validDesign(m,d)||!validCtx(m,c))return {ok:false,reason:"Invalid configuration."};
+ let [a,h,e]=[m.area[d[0]],m.h[d[1]],m.e[d[2]]],cost=a.cost+h.cost+e.cost;
+ let result=m.kind==="cool"?equilibrium(a.v,h.v,e.v,c.P,c.Ta+K,c.Tr+K):{ok:true,T:c.Ts+K,parts:heatParts(a.v,h.v,e.v,c.Ts+K,c.Ta+K,c.Tr+K),residual:0};
+ if(!result.ok)return result;
+ const temp=result.T-K,power=m.kind==="cool"?c.P:result.parts.total;
+ const metric=m.kind==="cool"?temp:power;
+ const thermal=metric<=m.target+1e-8&&(m.kind==="cool"||power>=0);
+ return {...result,d:d.slice(),A:a.v,h:h.v,e:e.v,cost,temp,power,metric,thermal,budgetOK:cost<=m.budget+1e-9,feasible:thermal&&cost<=m.budget+1e-9};
+}
+
+// The design space is a fine discrete lattice. Piecewise-linear resource curves
+// interpolate the earlier illustrative cost anchors; they are not measured costs.
+function dense(anchors, step){
+ const lo=anchors[0].v,hi=anchors.at(-1).v,n=Math.round((hi-lo)/step);
+ return Array.from({length:n+1},(_,i)=>{
+  const v=Number((lo+i*step).toFixed(4));
+  let j=anchors.findIndex(a=>a.v>=v-1e-9);if(j<1)j=1;
+  const a=anchors[j-1],b=anchors[j],t=(v-a.v)/(b.v-a.v);
+  return {v,cost:Number((a.cost+(b.cost-a.cost)*t).toFixed(6))}
+ });
+}
+for(const m of missions){
+ const original=[m.area,m.h,m.e],sv=m.start.map((j,i)=>original[i][j].v);
+ m.area=dense(m.area,.025);m.h=dense(m.h,m.kind==="retain"?.5:1);m.e=dense(m.e,.025);
+ m.start=[m.area,m.h,m.e].map((arr,i)=>arr.findIndex(x=>Math.abs(x.v-sv[i])<1e-8));
+}
+const objective=(m,r)=>m.kind==="cool"?r.cost:r.power;
+const designCount=m=>m.area.length*m.h.length*m.e.length;
+// Use monotonicity of heat loss: T_equilibrium <= T_limit iff
+// Q_out(T_limit) >= P. Avoid thousands of redundant root solves.
+function candidates(m,c=m.ctx){
+ const rows=[];for(let i=0;i<m.area.length;i++)for(let j=0;j<m.h.length;j++)for(let k=0;k<m.e.length;k++){
+  const a=m.area[i],h=m.h[j],e=m.e[k],cost=a.cost+h.cost+e.cost;if(cost>m.budget+1e-9)continue;
+  const q=heatParts(a.v,h.v,e.v,(m.kind==="cool"?m.target:c.Ts)+K,c.Ta+K,c.Tr+K).total;
+  if(m.kind==="cool"?q>=c.P-1e-8:q>=0&&q<=m.target+1e-8)rows.push({d:[i,j,k],cost,objective:m.kind==="cool"?cost:q,metric:m.kind==="retain"?q:undefined,A:a.v,h:h.v,e:e.v});
+ }return rows;
+}
+const cache=new Map();
+function opt(m,c=m.ctx){
+ const key=m.id+JSON.stringify(c);if(cache.has(key))return cache.get(key);
+ const rows=candidates(m,c).sort((a,b)=>a.cost-b.cost||a.objective-b.objective);let best=null,front=[],lower=Infinity;
+ if(m.kind==="cool"){
+  let i=0;
+  while(i<rows.length){
+   let j=i+1;while(j<rows.length&&Math.abs(rows[j].cost-rows[i].cost)<1e-8)j++;
+   let winner=null;
+   for(let k=i;k<j;k++){
+    const x=rows[k];
+    if(Number.isFinite(lower)&&heatParts(x.A,x.h,x.e,lower+K,c.Ta+K,c.Tr+K).total<=c.P+1e-8)continue;
+    if(winner&&heatParts(x.A,x.h,x.e,winner.metric+K,c.Ta+K,c.Tr+K).total<=c.P+1e-8)continue;
+    const r=evaluate(m,x.d,c);if(r.ok&&r.feasible&&(!winner||r.metric<winner.metric))winner=r;
+   }
+   if(winner){front.push(winner);lower=winner.metric;if(!best)best=winner}i=j;
+  }
+ }else{
+  for(const x of rows){if(x.metric<lower-1e-8){const r=evaluate(m,x.d,c);front.push(r);lower=r.metric;best=r}}
+ }
+ const data={best,front,count:rows.length};cache.set(key,data);return data;
+}
+function equalDesign(a,b){return Array.isArray(a)&&Array.isArray(b)&&a.length===3&&a.every((v,i)=>v===b[i])}
+const changeNames=["Area","Convection coefficient","Emissivity"];
+function isolated(m,a,b,i){return validDesign(m,a)&&validDesign(m,b)&&a.every((x,j)=>j===i?Math.abs(x-b[j])>=2:x===b[j])}
+// Keep one genuine two-test comparison per variable (at least two slider steps).
+function validEvidence(m,ev){return Array.isArray(ev)&&ev.length===3&&ev.every((pair,i)=>pair===null||(Array.isArray(pair)&&pair.length===2&&isolated(m,pair[0],pair[1],i)))}
+function evidenceFrom(m,ev,history,d){return ev.map((old,i)=>old||(()=>{const a=history.find(x=>isolated(m,x,d,i));return a?[a.slice(),d.slice()]:null})())}
+function validForecast(m,f){return f&&validDesign(m,f.d)&&Number.isInteger(f.v)&&f.v>=0&&f.v<=forecastMax(m)}
+const forecastMax=m=>m.kind==="cool"?260:1400;
+function forecastScore(m,f){if(!validForecast(m,f))return 0;let diff=Math.abs(evaluate(m,f.d).metric-f.v),scale=m.kind==="cool"?1:3;return diff<=5*scale?15:diff<=15*scale?10:diff<=30*scale?5:0}
+function validAnswer(m,a){return a&&validDesign(m,a.d)&&validForecast(m,a.f)&&validEvidence(m,a.ev)&&evaluate(m,a.d).feasible}
+function assess(m,a){
+ const r=evaluate(m,a.d),best=opt(m).best,p=forecastScore(m,a.f),e=a.ev.filter(Boolean).length*5,f=r.feasible?40:0,eff=f&&best?Math.min(30,Math.round(30*objective(m,best)/objective(m,r))):0;
+ return {score:p+e+f+eff,p,e,f,eff,r,best};
+}
+</script>
+<script>const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const fmt=(v,d=2)=>Number(v.toFixed(d)).toLocaleString("en-US",{maximumFractionDigits:d});
+const key="ht-g01-3-control-the-heat-v2";
+const starter=m=>({d:m.start.slice(),ctx:{...m.ctx},forecast:null,estimate:null,test:null,history:[],ev:[null,null,null],n:0});
+const fresh=()=>({mode:"explore",index:0,log:{},work:missions.map(starter),explore:missions.map(starter)});
+let state=fresh();
+const count=()=>Object.keys(state.log).length;
+const score=()=>Object.entries(state.log).reduce((s,[i,a])=>s+assess(missions[i],a).score,0);
+const compact=w=>({d:w.d,f:w.forecast,t:w.test,h:w.history,e:w.ev,n:w.n});
+function snapshot(){return {v:2,i:state.index,a:state.log,w:state.work.map(compact)}}
+function validWork(m,w){return w&&validDesign(m,w.d)&&(w.f===null||validForecast(m,w.f))&&(w.t===null||validDesign(m,w.t))&&Array.isArray(w.h)&&w.h.length<=20&&w.h.every(d=>validDesign(m,d))&&validEvidence(m,w.e)&&Number.isInteger(w.n)&&w.n>=0&&w.n<=1e9}
+function decode(data){
+ if(!data||data.v!==2||!data.a||typeof data.a!=="object"||Array.isArray(data.a))return false;
+ let next=fresh();for(const [k,a] of Object.entries(data.a)){let i=Number(k);if(!Number.isInteger(i)||i<0||i>=missions.length||!validAnswer(missions[i],a))return false;next.log[i]=a}
+ if(Array.isArray(data.w)&&data.w.length===missions.length){for(let i=0;i<missions.length;i++){let m=missions[i],w=data.w[i];if(!validWork(m,w))return false;Object.assign(next.work[i],{d:w.d,forecast:w.f,test:w.t,history:w.h,ev:w.e,n:w.n})}}
+ next.index=Number.isInteger(data.i)&&data.i>=0&&data.i<missions.length?data.i:0;next.mode=Object.keys(next.log).length===missions.length?"review":Object.keys(next.log).length||next.work.some(w=>w.forecast!==null)?"challenge":"explore";state=next;return true;
+}
+function load(){if(typeof scorm!=="undefined"&&scorm.active)return;try{let s=localStorage.getItem(key);if(s)decode(JSON.parse(s))}catch{}}
+function save(){if(typeof scorm!=="undefined"&&scorm.active){scorm.saveAttempt();return}try{localStorage.setItem(key,JSON.stringify(snapshot()));$("storageStatus").textContent="Challenge progress saved in this browser."}catch{$("storageStatus").textContent="Browser storage unavailable; export your review before closing."}}
+function current(){return (state.mode==="challenge"?state.work:state.explore)[state.index]}
+function choose(i){state.index=i;if(state.mode==="challenge")save();render()}
+function setMode(mode){state.mode=mode;render()}
+function reset(){if(!confirm("Reset all missions? Saved challenge scores and experimental evidence will be cleared."))return;state=fresh();save();render()}
+function config(m,d){return [m.area[d[0]],m.h[d[1]],m.e[d[2]]]}
+const labelDesign=(m,d)=>{let [a,h,e]=config(m,d);return fmt(a.v,3)+" m² · "+h.v+" W/(m²·K) · ε "+fmt(e.v,3)};
+const metricUnit=m=>m.kind==="cool"?"°C":"W";
+const metricLabel=m=>m.kind==="cool"?"Surface temperature":"Required heater power";
+function diagram(m,d,c,r){
+ const [a,h,e]=config(m,d),tested=!!r;
+ const txt=(x,y,s,size=15,color="var(--ink)")=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+color+'" font-size="'+size+'" font-weight="650">'+esc(s)+'</text>';
+ const box=(x,y,w,h,fill="var(--surface)")=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="9" fill="'+fill+'" stroke="var(--boundary)" stroke-width="2"/>';
+ const arrow=(x,y,x2,y2,rad=false)=>'<path d="M'+x+' '+y+' L'+x2+' '+y2+'" stroke="'+(rad?'var(--target)':'var(--air)')+'" stroke-width="3" stroke-dasharray="'+(rad?'7 5':'none')+'" fill="none" marker-end="url(#'+(rad?'radarr':'arr')+')"/>';
+ const dir=(x,y,x2,y2,value,rad=false)=>!tested||Math.abs(value)<1e-6?"":value>0?arrow(x,y,x2,y2,rad):arrow(x2,y2,x,y,rad);
+ let s='<svg viewBox="0 0 600 282" role="img" aria-label="'+(tested?'Tested system showing signed heat transfer':'Proposed thermal system; heat transfer not yet tested')+'"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="var(--air)"/></marker><marker id="radarr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="var(--target)"/></marker></defs><rect width="600" height="282" fill="var(--diagram)"/>';
+ const width=126+90*(a.v-.25)/.55,x=150-width/2;
+ s+=box(x,78,width,144,"var(--core)")+txt(150,111,m.kind==="cool"?"Instrument":"Thermal store",17,"var(--core-text)")+txt(150,140,tested?"Tₛ = "+fmt(r.temp,1)+" °C":m.kind==="retain"?"Tₛ = "+c.Ts+" °C":"Tₛ = ?",19,"var(--core-text)")+txt(150,173,"A = "+a.v+" m²",14,"var(--core-text)")+txt(150,196,"ε = "+e.v,14,"var(--core-text)");
+ s+=txt(150,25,m.kind==="cool"?"Input P = "+c.P+" W":tested?"Heater = "+fmt(r.power,1)+" W":"Heater power = ?",16)+arrow(150,37,150,73);
+ s+=box(414,49,164,85)+box(414,169,164,85)+txt(496,77,"Ambient air",17)+txt(496,106,c.Ta+" °C",20)+txt(496,196,"Surroundings",17)+txt(496,225,c.Tr+" °C",20);
+ s+=txt(320,64,"Convection",14)+txt(320,88,"h = "+h.v,13)+txt(320,240,"Radiation",14);
+ if(tested){s+=dir(x+width+4,114,410,91,r.parts.conv)+dir(x+width+4,185,410,211,r.parts.rad,true)+txt(324,135,fmt(r.parts.conv,1)+" W",15)+txt(324,182,fmt(r.parts.rad,1)+" W",15)}
+ else{s+=txt(320,130,"Q̇conv = ?",14)+txt(320,183,"Q̇rad = ?",14)}
+ return s+txt(297,274,"Positive heat rate: outward from the surface",13)+"</svg>";
+}
+function curve(m,r,c){
+ const low=Math.floor((Math.min(c.Ta,c.Tr,r.temp,m.kind==="cool"?m.target:c.Ts)-8)/10)*10,high=Math.ceil((Math.max(c.Ta,c.Tr,r.temp,m.kind==="cool"?m.target:c.Ts)+8)/10)*10;
+ const q=T=>heatParts(r.A,r.h,r.e,T+K,c.Ta+K,c.Tr+K).total;
+ const min=Math.min(0,q(low)),max=Math.max(q(high),r.power,1),left=73,right=518,top=20,bottom=187;
+ const X=t=>left+(right-left)*(t-low)/(high-low),Y=v=>bottom-(v-min)/(max-min)*(bottom-top);
+ let s='<svg viewBox="0 0 548 231" role="img" aria-label="Net outward heat rate versus surface temperature for the tested design"><rect width="548" height="231" fill="var(--diagram)"/>';
+ const text=(x,y,t,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="12" fill="var(--ink)">'+esc(t)+'</text>';
+ for(let i=0;i<=4;i++){let t=low+(high-low)*i/4,v=min+(max-min)*i/4;s+='<path d="M'+X(t)+' '+top+' V'+bottom+' M'+left+' '+Y(v)+' H'+right+'" stroke="var(--graph-grid)" fill="none"/>'+text(X(t),bottom+17,fmt(t,0))+text(left-7,Y(v)+4,fmt(v,0),"end")}
+ let points=Array.from({length:61},(_,i)=>{let t=low+(high-low)*i/60;return X(t)+","+Y(q(t))}).join(" ");
+ s+='<polyline points="'+points+'" fill="none" stroke="var(--curve)" stroke-width="3"/><path d="M'+left+' '+Y(0)+' H'+right+'" stroke="var(--graph-axis)" stroke-width="1.5" stroke-dasharray="3 4"/>';
+ if(m.kind==="cool"){s+='<path d="M'+left+' '+Y(c.P)+' H'+right+'" stroke="var(--reference)" stroke-width="2" stroke-dasharray="7 5"/><path d="M'+X(m.target)+' '+top+' V'+bottom+'" stroke="var(--target)" stroke-dasharray="2 4" stroke-width="2"/>'}
+ else{s+='<path d="M'+X(c.Ts)+' '+top+' V'+bottom+'" stroke="var(--target)" stroke-dasharray="2 4" stroke-width="2"/>'}
+ s+='<circle cx="'+X(r.temp)+'" cy="'+Y(r.power)+'" r="5" fill="var(--point)" stroke="var(--surface)" stroke-width="2"/>'+text(296,225,"Surface temperature (°C)")+'<text transform="translate(15 104) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--ink)">Net outward rate (W)</text></svg>';
+ return s;
+}
+function renderNav(){
+ document.querySelectorAll("[data-mode]").forEach(b=>{b.classList.toggle("active",b.dataset.mode===state.mode);b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode))});
+ const nav=$("missions");nav.hidden=state.mode==="review";if(nav.hidden)return;
+ nav.innerHTML=missions.map((m,i)=>'<button class="missionnav '+(state.index===i?"active":"")+'" data-mission="'+i+'" aria-pressed="'+(state.index===i)+'"><span class="num">M'+(i+1)+'</span>'+esc(m.title)+'<small>'+(state.mode==="challenge"?state.log[i]?"Submitted · "+assess(m,state.log[i]).score+"/100":"Design challenge":m.kind==="cool"?"Fixed power":"Fixed temperature")+'</small></button>').join("");
+ nav.querySelectorAll("[data-mission]").forEach(b=>b.onclick=()=>choose(Number(b.dataset.mission)));
+}
+function setupControls(m,w,locked){
+ let arr=[m.area,m.h,m.e],names=["Surface area (m²)","Convection coefficient h (W/(m²·K))","Surface emissivity ε"];
+ return arr.map((values,i)=>'<div class="control-card"><div class="sliderhead"><label for="d'+i+'">'+names[i]+'</label><output id="v'+i+'" for="d'+i+'">'+fmt(values[w.d[i]].v,3)+'</output></div><input class="designslider" type="range" min="0" max="'+(values.length-1)+'" step="1" id="d'+i+'" data-design="'+i+'" value="'+w.d[i]+'" '+(locked?"disabled":"")+' aria-valuetext="'+fmt(values[w.d[i]].v,3)+'"><div class="limits"><span>'+fmt(values[0].v,3)+'</span><span>'+fmt(values.at(-1).v,3)+'</span></div><small id="cost'+i+'">'+fmt(values[w.d[i]].cost,2)+' resource points</small></div>').join("");
+}
+function contextPanel(m,w,challenge){
+ const names={P:"Heating input P (W)",Ta:"Ambient air (°C)",Tr:"Radiative surroundings (°C)",Ts:"Prescribed surface (°C)"};
+ return '<div class="parameters">'+Object.keys(m.ctx).map(k=>'<div class="param">'+(challenge?'<span class="param-label">'+names[k]+'</span><strong>'+w.ctx[k]+'</strong>':'<div class="sliderhead"><label for="env_'+k+'">'+names[k]+'</label><output id="envval_'+k+'">'+w.ctx[k]+'</output></div><input type="range" id="env_'+k+'" data-env="'+k+'" min="0" max="'+(m.controls[k].length-1)+'" step="1" value="'+m.controls[k].indexOf(w.ctx[k])+'" aria-valuetext="'+w.ctx[k]+'"><div class="limits"><span>'+m.controls[k][0]+'</span><span>'+m.controls[k].at(-1)+'</span></div>')+'</div>').join("")+'</div>';
+}
+function meter(value,target,label,unit){
+ let max=Math.max(target*1.25,value*1.05,1);return '<div class="meter" role="img" aria-label="'+esc(label)+': '+fmt(value)+' '+unit+' against limit '+target+' '+unit+'"><div class="metertrack"><span class="meterfill '+(value>target+1e-8?"over":"")+'" style="width:'+Math.max(0,Math.min(100,100*value/max))+'%"></span><i style="left:'+100*target/max+'%"></i></div><div class="limits"><span>0</span><span>Limit '+fmt(target)+' '+unit+'</span></div></div>';
+}
+function costMeter(m,d){let cost=config(m,d).reduce((s,v)=>s+v.cost,0);return '<div class="sliderhead"><span>Proposed resource cost</span><strong class="'+(cost<=m.budget+1e-9?"good":"warn")+'">'+fmt(cost)+' / '+m.budget+' pts</strong></div>'+meter(cost,m.budget,"Resource cost","pts")+'<p class="quiet">'+(cost<=m.budget+1e-9?"Within budget":"Over budget")+' · illustrative points</p>'}
+function response(m,r,title){
+ const direction=v=>Math.abs(v)<1e-6?"zero":v>0?"outward":"inward";
+ return '<div class="result"><div class="panelhead"><h3>'+title+'</h3><span class="badge '+(r.feasible?"good":"warn")+'">'+(r.feasible?"Feasible":"Revise")+'</span></div><div class="heroMetric"><span>'+metricLabel(m)+'</span><strong>'+fmt(r.metric,2)+' '+metricUnit(m)+'</strong></div>'+meter(r.metric,m.target,metricLabel(m),metricUnit(m))+'<div class="metric-grid"><div><span>Convection · '+direction(r.parts.conv)+'</span><strong>'+fmt(r.parts.conv,2)+' W</strong></div><div><span>Radiation · '+direction(r.parts.rad)+'</span><strong>'+fmt(r.parts.rad,2)+' W</strong></div><div><span>'+(m.kind==="cool"?"Heating input":"Required heater")+'</span><strong>'+fmt(r.power,2)+' W</strong></div><div><span>Resource cost</span><strong>'+fmt(r.cost)+' pts</strong></div></div><p class="calculation">Signed sum = '+fmt(r.parts.conv,3)+' + ('+fmt(r.parts.rad,3)+') = '+fmt(r.parts.total,3)+' W</p><p class="quiet">Energy balance residual: '+Math.abs(r.residual).toExponential(2)+' W'+(m.kind==="retain"?" (input defined by loss)":"")+'</p><div class="status-checks"><div>Thermal requirement: <strong class="'+(r.thermal?"":"warn")+'">'+(r.thermal?"Met":"Not met")+'</strong></div><div>Budget requirement: <strong class="'+(r.budgetOK?"":"warn")+'">'+(r.budgetOK?"Met":"Over budget")+'</strong></div></div></div>';
+}
+function landscape(m,w,selected){
+ let rows=w.history.map((d,i)=>({...evaluate(m,d,w.ctx),i}));if(!rows.length)return '<p class="quiet">Test designs to build your engineering map. Every dot will represent a tested configuration.</p>';
+ const xmin=0,xmax=Math.max(m.budget*1.25,...rows.map(r=>r.cost*1.08)),ymin=Math.min(0,...rows.map(r=>r.metric)),ymax=Math.max(m.target*1.15,...rows.map(r=>r.metric*1.08));
+ const l=64,r=445,t=20,b=212,X=x=>l+(r-l)*(x-xmin)/(xmax-xmin),Y=y=>b-(b-t)*(y-ymin)/(ymax-ymin);
+ let s='<svg viewBox="0 0 470 252" role="img" aria-label="Tested design map. Resource cost on horizontal axis and thermal metric on vertical axis. Shaded lower-left area meets both limits."><rect width="470" height="252" fill="var(--diagram)"/><rect x="'+l+'" y="'+Y(m.target)+'" width="'+(X(m.budget)-l)+'" height="'+(b-Y(m.target))+'" fill="var(--teal2)"/>';
+ for(let i=0;i<=4;i++){let x=xmax*i/4,y=ymin+(ymax-ymin)*i/4;s+='<path d="M'+X(x)+' '+t+' V'+b+' M'+l+' '+Y(y)+' H'+r+'" fill="none" stroke="var(--graph-grid)"/><text x="'+X(x)+'" y="227" text-anchor="middle" font-size="11" fill="var(--ink)">'+fmt(x,1)+'</text><text x="57" y="'+(Y(y)+4)+'" text-anchor="end" font-size="11" fill="var(--ink)">'+fmt(y,0)+'</text>'}
+ s+='<path d="M'+X(m.budget)+' '+t+' V'+b+' M'+l+' '+Y(m.target)+' H'+r+'" stroke="var(--target)" stroke-width="2" stroke-dasharray="5 4" fill="none"/><text x="73" y="'+(Y(m.target)+13)+'" font-size="11" fill="var(--teal)">Feasible zone</text>';
+ rows.forEach(x=>{let is=selected&&equalDesign(selected,x.d);s+='<circle cx="'+X(x.cost)+'" cy="'+Y(x.metric)+'" r="'+(is?6:4)+'" fill="var(--'+(x.feasible?"teal":"target")+')" stroke="var(--surface)" stroke-width="1.4"><title>'+esc(labelDesign(m,x.d)+" · "+fmt(x.metric)+" "+metricUnit(m)+" · "+fmt(x.cost)+" points")+'</title></circle>'});
+ s+='<text x="254" y="246" text-anchor="middle" font-size="12" fill="var(--ink)">Resource cost (points)</text><text transform="translate(14 118) rotate(-90)" text-anchor="middle" font-size="11" fill="var(--ink)">'+esc(metricLabel(m))+' ('+metricUnit(m)+')</text></svg>';return s;
+}
+function experimentPanel(m,w,locked){
+ let rows=w.history.map(d=>evaluate(m,d,w.ctx)),best=rows.filter(x=>x.feasible).sort((a,b)=>objective(m,a)-objective(m,b))[0];
+ return '<div class="panelhead"><h2>Experiment log</h2><span class="badge">'+w.n+' tests</span></div><div class="evidence"><h3>Investigation objectives</h3><p class="quiet">Test two designs that differ by at least two slider steps in one variable only. Earn five evidence points for each isolated comparison.</p>'+changeNames.map((n,i)=>'<div class="evidence-row"><span>'+n+'</span><strong class="'+(w.ev[i]?"good":"")+'">'+(w.ev[i]?"✓ Compared":"Not yet compared")+'</strong></div>').join("")+'</div><div class="chart">'+landscape(m,w,w.test)+'</div><p class="chart-caption">Every dot is a tested design. Feasible designs lie inside the shaded region. The latest test is highlighted.</p>'+(best?'<div class="best"><strong>Best feasible test:</strong> '+fmt(objective(m,best))+' '+(m.kind==="cool"?"points":"W")+' '+(!locked?'<button class="small" id="loadBest">Load design</button>':'')+'</div>':'')+
+ (rows.length?'<div class="tablewrap"><table><thead><tr><th>A</th><th>h</th><th>ε</th><th>Cost</th><th>'+metricUnit(m)+'</th><th>Result</th>'+(!locked?'<th>Load</th>':'')+'</tr></thead><tbody>'+rows.map((x,i)=>'<tr><td>'+fmt(x.A,3)+'</td><td>'+x.h+'</td><td>'+fmt(x.e,3)+'</td><td>'+fmt(x.cost,2)+'</td><td>'+fmt(x.metric,2)+'</td><td class="'+(x.feasible?"good":"warn")+'">'+(x.feasible?"Met":"Miss")+'</td>'+(!locked?'<td><button class="small" data-load="'+i+'" aria-label="Load tested design '+(i+1)+'">↗</button></td>':'')+'</tr>').join("")+'</tbody></table></div><p class="quiet">Latest 20 distinct designs; earned comparison evidence is retained.</p>':'');
+}
+function summary(m,a){
+ let s=assess(m,a),all=opt(m),rows=all.front;let f=evaluate(m,a.f.d);
+ return '<div class="result"><h3>'+s.score+' / 100 points</h3><div class="criterion"><strong>First forecast</strong><strong>'+s.p+'/15</strong><p>Estimated '+a.f.v+' '+metricUnit(m)+'; tested '+fmt(f.metric)+' '+metricUnit(m)+'.</p></div><div class="criterion"><strong>One-variable experiments</strong><strong>'+s.e+'/15</strong><p>'+a.ev.filter(Boolean).length+' of 3 controls investigated independently.</p></div><div class="criterion"><strong>Feasible design</strong><strong>'+s.f+'/40</strong></div><div class="criterion"><strong>Resource efficiency</strong><strong>'+s.eff+'/30</strong><p>Best feasible objective across '+designCount(m).toLocaleString()+' lattice designs: '+fmt(objective(m,s.best))+' '+(m.kind==="cool"?"points":"W")+'. Score = 30 × best / submitted, rounded.</p></div><p class="quiet">'+esc(m.why)+'</p><details><summary>Efficient design alternatives ('+rows.length+' nondominated configurations)</summary><p class="quiet">'+all.count+' feasible configurations. Alternatives below are up to 20 evenly sampled points on the computed trade-off frontier.</p><div class="tablewrap"><table><thead><tr><th>A (m²)</th><th>h</th><th>ε</th><th>Cost</th><th>'+metricUnit(m)+'</th></tr></thead><tbody>'+rows.filter((x,i)=>rows.length<=20||i===rows.length-1||i%Math.ceil(rows.length/19)===0).map(r=>'<tr><td>'+fmt(r.A,3)+'</td><td>'+fmt(r.h,2)+'</td><td>'+fmt(r.e,3)+'</td><td>'+fmt(r.cost)+'</td><td>'+fmt(r.metric)+'</td></tr>').join("")+'</tbody></table></div></details></div>';
+}
+function render(){
+ renderNav();if(state.mode==="review"){renderReview();return}
+ const i=state.index,m=missions[i],challenge=state.mode==="challenge",rec=challenge?state.log[i]:null;
+ let w=current();if(rec)w={...w,d:rec.d,ctx:{...m.ctx},forecast:rec.f,ev:rec.ev,test:rec.d};
+ $("main").innerHTML='<section class="brief"><div><div class="eyebrow">Mission '+(i+1)+' · '+(m.kind==="cool"?"Fixed heating input":"Fixed surface temperature")+'</div><h2>'+esc(m.title)+'</h2><p>'+esc(m.brief)+'</p><ul class="constraint-list"><li>'+metricLabel(m)+' ≤ '+m.target+' '+metricUnit(m)+'</li><li>Budget ≤ '+m.budget+' resource points · minimise '+(m.kind==="cool"?"cost":"heater power")+'</li></ul></div><span class="badge blue">'+(challenge?count()+"/3 missions · "+score()+"/300 points":"Explore · live response")+'</span></section>'+
+ '<div class="design-grid"><section class="panel"><div class="panelhead"><h2>Design controls</h2><span class="badge">'+designCount(m).toLocaleString()+' designs</span></div>'+contextPanel(m,w,challenge)+setupControls(m,w,!!rec)+'<div class="resource" id="costMeter"></div><p class="assumption">Resource points are interpolated illustrative penalties, not actual costs or fan power.</p>'+(!rec?'<div class="actions"><button id="resetMission">Reset design controls</button></div>':'')+'</section>'+
+ '<section class="panel"><div class="panelhead"><h2>Thermal system</h2><span class="badge" id="viewBadge"></span></div><div id="proposalStatus" class="comparison"></div><div id="systemDiagram" class="diagram-wrap"></div><div class="legend"><span><i></i> Convection</span><span><i class="rad"></i> Radiation</span></div><p class="diagram-caption">Schematic geometry and signed heat paths, not a computed CFD field.</p><div id="thermalCurve"></div><details><summary>Physical model and assumptions</summary><div class="equations"><div>Q̇conv = hA(Tₛ − Tₐ)</div><div>Q̇rad = εσA(Tₛ⁴ − Tₛᵤᵣ⁴)</div><div>P = Q̇conv + Q̇rad</div><div>Radiation uses kelvin; σ = 5.670374419 × 10⁻⁸ W/(m²·K⁴).</div><p>Isothermal exterior, uniform prescribed h, no other heat paths, diffuse-grey surface exchanging with large isothermal black surroundings, nonparticipating medium. Constant properties. Steady state only.</p></div></details></section>'+
+ '<section class="panel response"><div class="panelhead"><h2>Design response</h2><span class="badge" id="testBadge">Tests: '+w.n+'</span></div>'+
+ (challenge&&!w.forecast&&!rec?'<div class="control-card"><div class="sliderhead"><label for="forecast">Predict first tested '+metricLabel(m).toLowerCase()+'</label><output for="forecast" id="forecastOut">'+(w.estimate===null?"Set estimate":w.estimate+' '+metricUnit(m))+'</output></div><input type="range" id="forecast" min="0" max="'+forecastMax(m)+'" step="1" value="'+(w.estimate??m.target)+'"><div class="limits"><span>0</span><span>'+forecastMax(m)+' '+metricUnit(m)+'</span></div><button id="acceptForecast" type="button" class="small">Use displayed estimate</button><p class="quiet">Estimate before testing. Within '+(m.kind==="cool"?"5 / 15 / 30 °C":"15 / 45 / 90 W")+' earns 15 / 10 / 5 points respectively.</p></div>':'')+
+ (challenge&&w.forecast?'<p class="quiet">First forecast recorded: '+w.forecast.v+' '+metricUnit(m)+' · '+forecastScore(m,w.forecast)+'/15 points.</p>':'')+
+ (!rec?'<div class="actions"><button class="primary" id="testDesign">'+(challenge?"Test proposed design":"Record experiment")+'</button></div><p id="problem" class="invalid" role="status"></p>':'')+
+ '<div id="physicalResponse"></div>'+(challenge&&!rec?'<div class="actions"><button id="submitDesign" class="primary" disabled>Submit feasible design</button></div><p class="quiet" id="submitHint"></p>':'')+(rec?summary(m,rec)+'<div class="actions"><button class="primary" id="nextMission">'+(count()===3?"Finish & review":"Next unfinished mission")+'</button></div>':'')+'</section></div>'+
+ '<section class="panel experiments" id="experimentLog">'+experimentPanel(m,w,!!rec)+'</section>';
+ function wireLoad(){if(rec)return;function loadDesign(d){w.d=d.slice();render()}document.querySelectorAll("[data-load]").forEach(el=>el.onclick=()=>loadDesign(w.history[Number(el.dataset.load)]));let best=w.history.map(d=>evaluate(m,d,w.ctx)).filter(x=>x.feasible).sort((a,b)=>objective(m,a)-objective(m,b))[0];if(best&&$("loadBest"))$("loadBest").onclick=()=>loadDesign(best.d)}
+ // Refresh outputs only; keep range elements in place during pointer/keyboard input.
+ function updatePreview(){
+  const proposed=evaluate(m,w.d,w.ctx),dirty=!w.test||!equalDesign(w.d,w.test),tested=w.test?evaluate(m,w.test,w.ctx):null;
+  config(m,w.d).forEach((v,j)=>{$("v"+j).textContent=fmt(v.v,3);$("cost"+j).textContent=fmt(v.cost,2)+" resource points";$("d"+j).setAttribute("aria-valuetext",String(v.v))});
+  $("costMeter").innerHTML=costMeter(m,w.d);
+  let shown=challenge?(dirty?null:tested):proposed;
+  $("viewBadge").textContent=challenge?(dirty?"Proposed":"Tested"):"Live preview";
+  $("proposalStatus").className="comparison "+(challenge&&dirty?"pending":"");
+  $("proposalStatus").innerHTML='<strong>'+(challenge&&dirty?"Untested proposal":challenge?"Tested design":"Live design")+'</strong> · '+esc(labelDesign(m,w.d))+(challenge&&dirty&&tested?'<p class="quiet">Last tested response below is for '+esc(labelDesign(m,tested.d))+'.</p>':'');
+  $("systemDiagram").innerHTML=diagram(m,w.d,w.ctx,shown);
+  $("thermalCurve").innerHTML=shown?'<div class="chart">'+curve(m,shown,w.ctx)+'</div><p class="chart-caption">Net outward heat rate vs surface temperature. Point: '+(m.kind==="cool"?"equilibrium; dashed line: applied power; dotted line: limit.":"prescribed temperature.")+'</p>':'';
+  let display=challenge?tested:proposed;
+  $("physicalResponse").innerHTML=display?response(m,display,challenge?"Last tested response":"Live response · not recorded"):'<div class="result"><p>Test to reveal heat rates and the equilibrium or required heater power.</p></div>';
+  if(challenge&&!rec){$("submitDesign").disabled=dirty||!tested?.feasible;
+    $("submitHint").textContent=dirty?"Test this configuration before submission.":tested.feasible?"Feasible design ready. Continue experiments to improve resource efficiency and evidence.":"Revise sliders to meet both requirements."}
+ }
+ updatePreview();wireLoad();
+ if(rec){$("nextMission").onclick=()=>{let j=missions.findIndex((_,i)=>!state.log[i]);j<0?setMode("review"):choose(j)};return}
+ document.querySelectorAll("[data-design]").forEach(el=>{el.oninput=()=>{w.d[Number(el.dataset.design)]=Number(el.value);updatePreview()};el.onchange=()=>{if(challenge)save()}});
+ document.querySelectorAll("[data-env]").forEach(el=>{el.oninput=()=>{let k=el.dataset.env,v=m.controls[k][Number(el.value)];if(w.ctx[k]===v)return;w.ctx[k]=v;$("envval_"+k).textContent=v;el.setAttribute("aria-valuetext",String(v));w.history=[];w.ev=[null,null,null];w.test=null;w.n=0;updatePreview();$("testBadge").textContent="Tests: 0";$("experimentLog").innerHTML=experimentPanel(m,w,false);wireLoad()}});
+ $("resetMission").onclick=()=>{w.d=m.start.slice();if(!challenge){w.ctx={...m.ctx};w.history=[];w.test=null;w.ev=[null,null,null];w.n=0}if(challenge)save();render()};
+ if(challenge&&!w.forecast){const f=$("forecast");const accept=()=>{w.estimate=Number(f.value);$("forecastOut").textContent=w.estimate+" "+metricUnit(m)};f.oninput=accept;$("acceptForecast").onclick=accept}
+ $("testDesign").onclick=()=>{
+  if(challenge&&!w.forecast&&w.estimate===null){$("problem").textContent="Set your estimate on the forecast slider before the first test.";return}
+  let r=evaluate(m,w.d,w.ctx);if(!r.ok){$("problem").textContent=r.reason;return}
+  if(challenge&&!w.forecast)w.forecast={d:w.d.slice(),v:w.estimate};
+  w.ev=evidenceFrom(m,w.ev,w.history,w.d);w.history=w.history.filter(d=>!equalDesign(d,w.d));w.history.unshift(w.d.slice());w.history=w.history.slice(0,20);w.test=w.d.slice();w.n++;if(challenge)save();render()
+ };
+ if(challenge)$("submitDesign").onclick=()=>{if(!equalDesign(w.d,w.test))return;let a={d:w.d.slice(),f:w.forecast,ev:w.ev};if(!validAnswer(m,a))return;if(!confirm("Submit this feasible design? "+(w.ev.filter(Boolean).length<3?"You can still earn more investigation points by comparing all three variables before submission. ":"")+"This locks the challenge response."))return;state.log[i]=a;save();render()};
+}
+function reviewText(){return ["HT-G01.3 — Control the Heat · V0.2","Completed "+count()+"/3","Score "+score()+"/300",...missions.map((m,i)=>{let a=state.log[i];if(!a)return m.title+": Not submitted";let s=assess(m,a);return m.title+": "+s.score+"/100 | "+labelDesign(m,a.d)+" | Cost "+fmt(s.r.cost)+" | Surface "+fmt(s.r.temp)+" °C | Heating "+fmt(s.r.power)+" W | Forecast "+s.p+"/15 | Evidence "+s.e+"/15 | Efficiency "+s.eff+"/30"})].join("\n")}
+function renderReview(){
+ $("main").innerHTML='<section class="panel"><div class="panelhead"><h2>'+(count()===3?"Challenge completed":"Design review")+'</h2><span class="badge blue">Challenge only</span></div><div class="score-grid"><div><span>Completed missions</span><strong>'+count()+'/3</strong></div><div><span>Total points</span><strong>'+score()+'/300</strong></div><div><span>Overall score</span><strong>'+Math.round(score()/3)+'%</strong></div></div>'+missions.map((m,i)=>{let a=state.log[i],s=a?assess(m,a):null;return '<div class="review-row"><div><strong>'+esc(m.title)+'</strong><p>'+(s?esc(labelDesign(m,a.d))+' · '+fmt(s.r.metric)+' '+metricUnit(m)+' · '+fmt(s.r.cost)+' resource points <br>Forecast '+s.p+'/15 · Evidence '+s.e+'/15 · Feasible '+s.f+'/40 · Efficiency '+s.eff+'/30':"Not yet submitted")+'</p></div><button data-review="'+i+'">'+(s?s.score+"/100":"Start")+'</button></div>'}).join("")+'<div class="actions"><button class="primary" id="continue">'+(count()===3?"Revisit challenge":"Continue challenge")+'</button><button id="exportReview">Export review</button></div></section>';
+ document.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>{state.mode="challenge";choose(Number(b.dataset.review))});
+ $("continue").onclick=()=>{state.mode="challenge";let i=missions.findIndex((_,j)=>!state.log[j]);choose(i<0?0:i)};
+ $("exportReview").onclick=()=>{let url=URL.createObjectURL(new Blob([reviewText()],{type:"text/plain"})),a=document.createElement("a");a.href=url;a.download="HT-G01.3_Design_Review.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+}
+function init(){load();if(typeof scorm!=="undefined")scorm.init();document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$("resetGame").onclick=reset;$("help").onclick=()=>{$("helpDialog").showModal()};$("closeHelp").onclick=()=>{$("helpDialog").close()};render()}
+</script>
+
+<script>init();</script></body></html>
