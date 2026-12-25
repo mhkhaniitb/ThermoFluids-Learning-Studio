@@ -35,6 +35,18 @@
   "scorm": "heat-transfer/scorm/HT-G01.2-Follow-the-Heat-SCORM-1.2.zip"
   },
   {
+  "id": "HT-G01.3",
+  "title": "Control the Heat",
+  "domain": "heat-transfer",
+  "category": "concepts",
+  "order": 7,
+  "version": "0.1",
+  "status": "available",
+  "description": "Choose area, convection and emissivity to meet thermal constraints, interpret energy balances and optimise feasible designs across three missions.",
+  "file": "heat-transfer/concepts/HT-G01.3-Control-the-Heat.html",
+  "scorm": "heat-transfer/scorm/HT-G01.3-Control-the-Heat-SCORM-1.2.zip"
+  },
+  {
     "id": "HT-G01",
     "title": "The Insulation Paradox",
     "domain": "heat-transfer",
