@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 var(--font)}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+.wrap{max-width:1150px;padding:0 26px;margin:auto}
+header{border-bottom:1px solid var(--line);background:var(--surface)}
+.header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:15px;padding-bottom:15px;flex-wrap:wrap}
+.brand{font-size:18px;letter-spacing:-.02em;font-weight:750;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+nav a{text-decoration:none;font-weight:650}nav a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
+main{padding-top:32px!important;padding-bottom:35px!important}
+.hero{background:var(--header);color:var(--header-text);padding:40px;border-radius:var(--r);margin-bottom:32px}
+.hero h1{font-size:clamp(32px,5vw,57px);line-height:1.07;margin:0 0 16px;letter-spacing:-.045em;max-width:800px}
+.hero p{color:var(--header-muted);max-width:750px;margin:0;font-size:17px}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.23}h1{margin:0 0 10px;font-size:clamp(29px,4.5vw,46px)}h2{font-size:24px;margin:24px 0 12px}h3{font-size:19px;margin:5px 0 9px}
+p{margin:0 0 12px}.muted,small{color:var(--muted)}.subtitle{max-width:800px;color:var(--muted)}
+.domains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);min-width:0}
+.domain{display:flex;flex-direction:column;gap:10px}.domain p{flex:1}.domain h2{margin:0}
+.domain a{align-self:start}.domain .category{font-size:13px;color:var(--muted)}
+.studio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:8px;background:var(--surface);color:var(--teal);border:1px solid var(--boundary);padding:9px 13px;text-decoration:none;font-weight:650;cursor:pointer;font-size:14px}
+.btn.primary,button.primary{background:var(--action);border-color:var(--action);color:var(--on-action)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.badge{display:inline-block;padding:4px 9px;border:1px solid var(--line);border-radius:6px;font-size:12px;font-weight:700;background:var(--subtle);color:var(--ink)}
+.badge.available{background:var(--teal2);color:var(--teal)}.badge.in-development{background:var(--amber2);color:var(--amber)}
+.meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.empty{padding:20px;border:1px dashed var(--boundary);border-radius:var(--r);color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:13px}
+#catalogueError:not(:empty),#message:not(:empty){padding:12px;border:1px solid var(--boundary);border-radius:8px;margin:12px 0}
+.manager-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label.field{display:grid;gap:4px;font-size:13px;font-weight:650;min-width:0}
+label.field input,label.field select,label.field textarea{width:100%;min-width:0;padding:8px;border:1px solid var(--boundary);border-radius:7px;background:var(--surface);font-size:14px}
+label.field textarea{min-height:68px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+fieldset[disabled]{opacity:.55}
+.manager-card{margin-bottom:12px}.manager-card header{display:flex;gap:12px;justify-content:space-between;align-items:center;border:0;background:transparent;margin-bottom:10px;flex-wrap:wrap}
+.manager-card h3{margin:0}.filter-row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:15px 0}
+input[type=file]{max-width:100%;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:760px){.wrap{padding-left:16px;padding-right:16px}.hero{padding:26px}.domains,.studio-grid,.manager-fields{grid-template-columns:1fr}.header{align-items:flex-start}.header nav{gap:10px}main{padding-top:20px!important}}

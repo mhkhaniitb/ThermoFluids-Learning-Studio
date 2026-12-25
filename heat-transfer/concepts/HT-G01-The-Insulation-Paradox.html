@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>HT-G01 · The Insulation Paradox</title>
+<style>
+:root{--ink:#18313b;--muted:#647984;--line:#dce5e7;--paper:#f3f7f7;--white:#fff;--teal:#08776e;--teal2:#e6f5f1;--amber:#b76521;--amber2:#fff3e0;--blue:#3278a7;--blue2:#e8f3fc;--red:#a3433c;--shadow:0 4px 22px #16353b0a;--r:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,input,textarea,select{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:white;color:var(--ink)}button{cursor:pointer;font-weight:650}button:hover{border-color:var(--teal)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #69bdb5;outline-offset:2px}button:disabled{opacity:.48;cursor:not-allowed}button.primary{background:var(--teal);border-color:var(--teal);color:white}button.dark{background:#173b44;border-color:#173b44;color:white}button.small{font-size:13px;padding:7px 10px}button.ghost{background:transparent}button.danger{color:var(--red)}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.3vw,40px);line-height:1.15;letter-spacing:-.035em;font-weight:720}h2{font-size:21px;letter-spacing:-.02em}h3{font-size:16px;font-weight:680}p{color:var(--muted)}small,.smalltext{font-size:12px;color:var(--muted)}label{display:block;font-size:13px;font-weight:650}textarea{resize:vertical;width:100%;min-height:68px}input[type=range]{width:100%;padding:0;accent-color:var(--teal)}input[type=number]{width:90px}select{width:100%}hr{border:0;border-top:1px solid var(--line);margin:16px 0}header.top{background:#16343b;color:white}.topinner{max-width:1536px;margin:auto;padding:18px 28px;display:flex;gap:20px;align-items:center;justify-content:space-between}.brand{font-weight:700;letter-spacing:.015em;font-size:15px}.brand span{color:#9dbdc1;font-size:12px;font-weight:500;display:block}.topactions{display:flex;gap:8px;flex-wrap:wrap}.topactions button{background:transparent;color:white;border-color:#ffffff40;font-size:12px;padding:8px 10px}.shell{max-width:1536px;margin:auto;padding:24px 28px 44px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}.eyebrow{font-size:12px;color:var(--teal);font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}.subtitle{margin-top:6px}.mode-switch{display:flex;border:1px solid var(--line);border-radius:12px;padding:4px;background:white;flex-shrink:0;gap:4px}.mode-switch button{border:none;padding:10px 15px;border-radius:8px;color:var(--muted)}.mode-switch button.active{background:#173b44;color:white}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:17px}.missionnav{display:flex;text-align:left;gap:11px;align-items:center;padding:13px 14px;border-radius:13px;min-width:0;box-shadow:var(--shadow)}.missionnav.active{border-color:var(--teal);background:var(--teal2)}.missionnav .num{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:9px;display:grid;place-items:center;flex-shrink:0;color:var(--teal);font-weight:750}.missionnav strong{display:block;font-size:13px}.missionnav small{display:block;font-weight:450;font-size:11px}.missionnav .done{margin-left:auto;color:var(--teal);font-size:19px}.brief{border:1px solid #cfdfdf;background:white;border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow);margin-bottom:17px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:20px}.brief h2{line-height:1.2;margin-bottom:8px}.brief p{max-width:780px}.target{padding:14px 16px;background:#edf5f4;border-radius:11px;display:flex;flex-direction:column;justify-content:center;gap:3px}.target strong{font-size:18px;line-height:1.25;color:var(--teal)}.target small{color:var(--ink)}.phase{display:flex;gap:5px;margin-top:13px;flex-wrap:wrap}.phase button{padding:6px 10px;font-size:12px}.phase button.active{border-color:var(--teal);background:var(--teal2);color:var(--teal)}.work{display:grid;grid-template-columns:minmax(240px,0.88fr) minmax(285px,1.15fr) minmax(340px,1.35fr);gap:14px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:var(--r);padding:17px;box-shadow:var(--shadow);min-width:0}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.panelhead h2{font-size:17px}.field{margin-bottom:14px}.field label{margin-bottom:6px}.fieldrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.rangebound{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:2px}.unit{font-size:12px;color:var(--muted)}.fixed{display:grid;grid-template-columns:1fr auto;gap:7px 10px;font-size:13px}.fixed dt{color:var(--muted)}.fixed dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row.between{justify-content:space-between}.mini{font-size:12px}.badge{display:inline-flex;align-items:center;font-size:11px;line-height:1.35;font-weight:700;padding:4px 8px;border-radius:20px;background:#f0f4f4;color:var(--muted);white-space:nowrap}.badge.good{background:var(--teal2);color:var(--teal)}.badge.warn{background:var(--amber2);color:var(--amber)}.badge.blue{background:var(--blue2);color:#235e88}.diagram-wrap{background:#f4f8f8;border-radius:12px;overflow:hidden;border:1px solid #e4eeee}.diagram-wrap canvas{display:block;width:100%;height:285px}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:10px}.legend span{display:flex;gap:5px;align-items:center}.sw{display:inline-block;width:10px;height:10px;border-radius:3px}.s-hot{background:#c35b42}.s-ins{background:#dfad59}.s-conv{background:#3d8dc0}.geom{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0 0}.geom div{padding:9px;background:#f4f7f7;border-radius:8px}.geom strong{display:block;font-size:17px;letter-spacing:-.04em;line-height:1.25}.geom small{display:block;font-size:11px}.temperature{height:8px;background:linear-gradient(90deg,#c35b42,#e4bc73,#6aa5ce);border-radius:20px;margin:8px 0 2px}.metrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.metric{border:1px solid var(--line);padding:12px 11px;border-radius:10px}.metric.primarymetric{background:#edf7f4;border-color:#d5eae4}.metric strong{font-size:clamp(19px,2.1vw,28px);font-weight:720;font-variant-numeric:tabular-nums;display:block;letter-spacing:-.04em;line-height:1.25}.metric small{display:block;font-size:11px}.metric .unit{font-size:13px;font-weight:500}.chart{width:100%;height:218px;display:block}.res{margin:10px 0}.bar{height:10px;border-radius:8px;overflow:hidden;background:var(--line);display:flex}.bar span{height:100%}.reslabels{display:flex;gap:8px;justify-content:space-between;font-size:12px;margin-top:5px}.inscol{color:var(--amber)}.convcol{color:var(--blue)}.resultnote{margin-top:12px;padding:12px;background:#f4f7f7;border-radius:9px;font-size:13px;line-height:1.42}.resultnote.good{background:var(--teal2);color:var(--teal)}.resultnote.warn{background:var(--amber2);color:var(--amber)}.pending{border:1px dashed #b4c9cd;color:var(--muted);border-radius:10px;background:#f8fbfb;padding:12px;margin-top:10px;font-size:13px}.predict{display:grid;grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:14px}.predict h2{font-size:17px;margin-bottom:6px}.choices{display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap}.choice{position:relative;flex:1;min-width:85px}.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}.choice span{display:block;border:1px solid var(--line);padding:9px;text-align:center;border-radius:8px;font-size:13px;color:var(--muted);font-weight:650}.choice input:checked + span{background:var(--teal2);border-color:var(--teal);color:var(--teal)}.choice input:focus-visible + span{outline:3px solid #69bdb5;outline-offset:2px}.feedback{margin-bottom:12px;min-height:42px;padding:12px 13px;background:#eef5f5;border-radius:9px;font-size:13px}.feedback.good{background:var(--teal2);color:var(--teal)}.feedback.warn{background:var(--amber2);color:var(--amber)}.feedback strong{display:block;margin-bottom:3px}.hint{margin-top:12px;color:var(--muted);font-size:13px}.hint p{padding:8px 0 0}.bottom{margin-top:14px;display:grid;grid-template-columns:1fr;gap:14px}.tablewrap{overflow:auto;max-height:300px}.log{border-collapse:collapse;width:100%;font-size:12px;min-width:650px}.log th{text-align:left;color:var(--muted);background:#f6f9f9;position:sticky;top:0;font-size:11px}.log td,.log th{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}.log td.reason{max-width:250px;overflow-wrap:anywhere}.footer{margin:18px 0 0;color:var(--muted);font-size:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.formgrid input{width:100%;margin-top:4px}.statusbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.statusbar .progress{font-size:12px;color:var(--muted)}.completed{border:1px solid #b8dcd2;background:var(--teal2)}.error{color:var(--red);font-size:13px;margin-top:8px}.notice{margin-bottom:12px;padding:10px;border-radius:8px;background:var(--amber2);font-size:13px}.hidden,[hidden]{display:none!important}dialog{border:1px solid var(--line);border-radius:16px;padding:22px;max-width:min(520px,calc(100% - 28px));color:var(--ink);box-shadow:0 16px 70px #0003}dialog::backdrop{background:#18313b88}dialog h2{margin-bottom:9px}dialog p{margin-bottom:13px}#toast{position:fixed;bottom:18px;right:18px;z-index:5;background:#173b44;color:white;border-radius:10px;padding:12px 17px;max-width:calc(100% - 36px);box-shadow:0 6px 30px #0003}#toast[hidden]{display:none}
+@media(max-width:1130px){.work{grid-template-columns:minmax(235px,.85fr) minmax(300px,1.15fr)}.response{grid-column:1/-1}.response .chart{height:245px}.metric strong{font-size:28px}.brief{grid-template-columns:1fr minmax(200px,270px)}}@media(max-width:760px){.shell{padding:15px 12px 28px}.topinner{padding:13px 15px;align-items:flex-start;flex-direction:column;gap:10px}.hero{align-items:flex-start;flex-direction:column;gap:12px}.mode-switch{width:100%}.mode-switch button{flex:1}.nav{grid-template-columns:1fr;gap:5px}.missionnav{padding:8px 11px}.missionnav .num{width:28px;height:28px}.brief,.work,.predict{grid-template-columns:1fr}.brief{gap:12px;padding:16px}.response{grid-column:auto}.panel{padding:14px}.diagram-wrap canvas{height:270px}.chart{height:235px}.statusbar{align-items:flex-start;flex-direction:column}.target strong{font-size:16px}.hero h1{font-size:30px}}
+</style>
+<style data-shared-design="themes.css">
+/* Shared design tokens: use these in future games and virtual laboratories. */
+:root {
+ color-scheme: light;
+ --ink:#18313b;--muted:#536b75;--line:#d9e4e5;--paper:#f3f7f7;
+ --white:#fff;--surface:#fff;--subtle:#edf4f3;--teal:#005f99;
+ --teal2:#e6f1fa;--teal-lite:var(--teal2);--amber:#964600;--amber2:#fff3e0;
+ --blue:#005f99;--blue2:#e8f3fc;--red:#964600;
+ --header:#16343b;--header-text:#f6fbfa;--header-muted:#b9d1d4;
+ --action:#005f99;--on-action:#fff;--focus:#005f99;--graph-grid:#dce5e7;
+ --graph-axis:#546975;--diagram:#f4f8f8;--r:16px;
+ --boundary:#627584;--core:#184c78;--core-text:#fff;--coat:#f4d5a0;--hatch:#805013;--diagram-stroke:#263b49;
+ --air:#005f99;--curve:#005f99;--reference:#495762;--target:#964600;--critical:#005f99;--breakeven:#964600;--point:#182c3e;
+ --hero-air:#c4e5ff;--hero-outline:#fff;--hero-coat:#f4d5a0;--hero-hatch:#805013;
+ --shadow:0 4px 22px #16353b0a;--font:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme="engineering"] {
+ color-scheme:dark;
+ --ink:#e5edf6;--muted:#b1c0d1;--line:#34475d;--paper:#101923;
+ --white:#182533;--surface:#182533;--subtle:#203145;--teal:#a5d8ff;
+ --teal2:#203a55;--amber:#ffbf79;--amber2:#432d1c;--blue:#a5d8ff;
+ --blue2:#203a55;--red:#ffbf79;--header:#0b141e;--header-text:#e5edf6;
+ --header-muted:#b1c0d1;--action:#a5d8ff;--on-action:#102438;--focus:#a5d8ff;
+ --graph-grid:#304359;--graph-axis:#91a7bc;--diagram:#111e2d;--r:8px;
+ --boundary:#a2b4c6;--core:#295477;--core-text:#fff;--coat:#f1c789;--hatch:#71451a;--diagram-stroke:#e5edf6;
+ --air:#a5d8ff;--curve:#a5d8ff;--reference:#b1c0d1;--target:#ffbf79;--critical:#a5d8ff;--breakeven:#ffbf79;--point:#fff;
+ --hero-air:#c4e5ff;--hero-outline:#fff;--hero-coat:#f1c789;--hero-hatch:#71451a;
+ --shadow:0 6px 22px #0002;
+}
+:root[data-theme="classroom"] {
+ color-scheme:light;
+ --ink:#202735;--muted:#454e5d;--line:#ccd1d9;--paper:#faf8f3;
+ --white:#fff;--surface:#fff;--subtle:#f0ede5;--teal:#244eb0;
+ --teal2:#e9efff;--amber:#99480c;--amber2:#fff0d8;--blue:#2459b6;
+ --blue2:#e9efff;--red:#99480c;--header:#233760;--header-text:#fff;
+ --header-muted:#dce5fb;--action:#244eb0;--on-action:#fff;--focus:#244eb0;
+ --graph-grid:#dce0e6;--graph-axis:#6d7788;--diagram:#f7f5ee;--r:12px;
+ --boundary:#5b6677;--core:#233760;--core-text:#fff;--coat:#f4d5a0;--hatch:#805013;--diagram-stroke:#202735;
+ --air:#244eb0;--curve:#244eb0;--reference:#454e5d;--target:#99480c;--critical:#244eb0;--breakeven:#99480c;--point:#202735;
+ --hero-air:#dce5fb;--hero-outline:#fff;--hero-coat:#f4d5a0;--hero-hatch:#805013;
+ --shadow:none;
+}
+:root[data-theme="monochrome"] {
+ color-scheme:light;
+ --ink:#171717;--muted:#444;--line:#c3c3c3;--paper:#f5f5f5;--white:#fff;--surface:#fff;--subtle:#eee;
+ --teal:#222;--teal2:#e9e9e9;--amber:#333;--amber2:#ececec;--blue:#222;--blue2:#e9e9e9;--red:#222;
+ --header:#202020;--header-text:#fff;--header-muted:#e5e5e5;--action:#222;--on-action:#fff;--focus:#111;
+ --graph-grid:#ddd;--graph-axis:#555;--diagram:#fafafa;--r:8px;--shadow:none;
+ --boundary:#555;--core:#353535;--core-text:#fff;--coat:#ddd;--hatch:#555;--diagram-stroke:#222;
+ --air:#333;--curve:#171717;--reference:#555;--target:#333;--critical:#222;--breakeven:#333;--point:#111;
+ --hero-air:#eee;--hero-outline:#fff;--hero-coat:#ddd;--hero-hatch:#555;
+}
+html body{background:var(--paper);color:var(--ink);font-family:var(--font)}
+.theme-control{display:flex;gap:7px;align-items:center;white-space:nowrap;font-size:12px;font-weight:650}
+.theme-control select{font:inherit;width:auto;max-width:100%;padding:7px 9px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.theme-control select:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[data-theme="engineering"] .theme-control select{border-color:var(--graph-axis)}
+/* Catalogue */
+body.catalogue header,body.catalogue .feature,body.catalogue .upcoming article{background:var(--surface)}
+body.catalogue .head{flex-wrap:wrap}
+body.catalogue .head nav{align-items:center;flex-wrap:wrap}
+body.catalogue .hero{background:var(--header);color:var(--header-text)}
+body.catalogue .hero p,body.catalogue .hero figure,body.catalogue .kicker{color:var(--header-muted)}
+body.catalogue .feature-visual,body.catalogue .edu{background:var(--subtle);border-color:var(--line)}
+body.catalogue .badge{color:var(--teal);background:var(--teal2)}
+body.catalogue .badge .dot{background:var(--teal)}
+body.catalogue .cta{background:var(--action);color:var(--on-action);border-color:var(--action)}
+body.catalogue .cta:hover{filter:brightness(.92)}
+body.catalogue .cta.secondary{background:var(--surface);color:var(--teal);border-color:var(--line)}
+body.catalogue .hero .cta{background:var(--action);color:var(--on-action);border-color:var(--action)}
+body.catalogue .feature,body.catalogue .upcoming article,body.catalogue .edu{box-shadow:var(--shadow)}
+/* Shared game surfaces */
+body.game header.top{background:var(--header);color:var(--header-text)}
+body.game .brand span{color:var(--header-muted)}
+body.game .topactions button{color:var(--header-text)}
+body.game .panel,body.game .brief,body.game .mode-switch,body.game .missionnav .num,
+body.game dialog,body.game button,body.game input,body.game select,body.game textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}
+body.game .topactions button{background:transparent;border-color:var(--graph-axis);color:var(--header-text)}
+body.game .topactions .theme-control{color:var(--header-text)}
+body.game .primary,body.game .dark,body.game .mode-switch button.active{background:var(--action);border-color:var(--action);color:var(--on-action)}
+body.game .missionnav.active,body.game .phase button.active{background:var(--teal2);border-color:var(--teal)}
+body.game .missionnav .num,body.game .phase button.active{color:var(--teal)}
+body.game .target,body.game .geom div,body.game .resultnote,body.game .pending,body.game .feedback,body.game .badge,body.game .log th{background:var(--subtle)}
+body.game .badge.blue{background:var(--blue2);color:var(--blue)}
+body.game .badge.good,body.game .resultnote.good,body.game .feedback.good,body.game .completed{background:var(--teal2);color:var(--teal)}
+body.game .badge.warn,body.game .resultnote.warn,body.game .feedback.warn,body.game .notice{background:var(--amber2);color:var(--amber)}
+body.game .metric.primarymetric{background:var(--teal2);border-color:var(--line)}
+body.game .diagram-wrap{background:var(--diagram);border-color:var(--line)}
+body.game #toast{background:var(--header);color:var(--header-text)}
+body.game .button.danger,body.game button.danger{color:var(--red)}
+body.game .theme-control select{background:var(--surface);color:var(--ink);border-color:var(--line)}
+body.game .topactions{align-items:center}
+body.game .missionnav,body.game .panel,body.game .brief{box-shadow:var(--shadow)}
+body.game button:not(:disabled):hover{border-color:var(--teal)}
+:root[data-theme="classroom"] body.game{font-size:16px}
+:root[data-theme="classroom"] body.game .panelhead h2{font-size:19px}
+:root[data-theme="classroom"] body.game .chart{height:260px}
+:root[data-theme="classroom"] body.game .diagram-wrap canvas{height:300px}
+:root[data-theme="classroom"] body.catalogue .hero h1{letter-spacing:-.035em}
+@media(max-width:760px){.theme-control{flex-wrap:wrap}body.catalogue .head nav{row-gap:10px}}
+
+/* Accessibility: colour is supplementary, never the sole encoding. */
+body.game button,body.game input:not([type=radio]):not([type=range]),body.game select,
+body.game textarea,body.game .choice span,body.game .theme-control select,
+body.catalogue .theme-control select,body.catalogue .cta.secondary{border-color:var(--boundary)}
+body.game .topactions button{border-color:var(--header-muted)}
+body.game .topactions .theme-control select{border-color:var(--boundary)}
+body.game .missionnav.active,body.game .phase button.active,body.game .choice input:checked + span{outline:2px solid var(--teal);outline-offset:-3px;font-weight:750}
+body.game .choice input:checked + span::after{content:" ✓";font-weight:800}
+body.game .choice input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
+body.game .mode-switch button.active{box-shadow:inset 0 -3px var(--on-action)}
+body.game .topactions button:focus-visible,body.catalogue .hero a:focus-visible{outline-color:var(--header-text)}
+body.game input[type=range]{appearance:none;background:transparent;height:24px;border:0}
+body.game input[type=range]::-webkit-slider-runnable-track{background:var(--surface);border:1px solid var(--boundary);border-radius:8px;height:8px}
+body.game input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--action);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--boundary);width:18px;height:18px;border-radius:50%;margin-top:-6px}
+body.game input[type=range]::-moz-range-track{background:var(--surface);border:1px solid var(--boundary);border-radius:8px;height:7px}
+body.game input[type=range]::-moz-range-thumb{background:var(--action);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--boundary);width:15px;height:15px;border-radius:50%}
+body.game .s-hot{background:var(--core);border:1px solid var(--diagram-stroke);width:13px;height:13px;border-radius:50%}
+body.game .s-ins,.res-conduction{background:repeating-linear-gradient(135deg,var(--coat) 0 4px,var(--hatch) 4px 6px);border:1px solid var(--boundary)}
+body.game .s-conv{background:none;color:var(--air);font-size:16px;line-height:1;width:auto;height:auto}
+body.game .res-convection{background:var(--air)}
+body.game .bar{height:15px;border:1px solid var(--boundary)}
+body.game .temperature{background:linear-gradient(90deg,#222,#868686,#ddd);border:1px solid var(--boundary)}
+body.game .inscol{color:var(--amber)}
+body.game .convcol{color:var(--blue)}
+body.game .feedback.good{border-left:4px solid var(--teal)}
+body.game .feedback.warn{border-left:4px dashed var(--amber)}
+body.game .error:not(:empty){border-left:3px solid var(--red);padding-left:7px;font-weight:650}
+.chart-key{display:inline-block;flex:none;width:24px;height:10px;position:relative;vertical-align:middle}
+.chart-key::after{content:"";display:block;position:absolute;left:0;right:0;top:4px;border-top:2px solid var(--curve)}
+.chart-key.reference::after{border-top:2px dashed var(--reference)}
+.chart-key.target::after{border-top:3px double var(--target)}
+.chart-key.critical::after{border-top:2px dotted var(--critical)}
+.chart-key.breakeven::after{border-top:2px dashed var(--breakeven)}
+.chart-key.point::after,.chart-key.trial::after{left:8px;right:auto;top:0;width:9px;height:9px;border:2px solid var(--point);border-radius:50%;background:var(--point)}
+.chart-key.trial::after{background:var(--surface);border-radius:1px}
+body.game .data-details{margin-top:12px}
+body.game .data-details summary{cursor:pointer;font-weight:650;color:var(--ink)}
+body.game .data-details table{width:100%;border-collapse:collapse;font-size:12px}
+body.game .data-details th,body.game .data-details td{text-align:right;padding:4px;border-bottom:1px solid var(--line)}
+body.game .data-details th:first-child,body.game .data-details td:first-child{text-align:left}
+:root[data-theme="monochrome"] body.game .chart{height:260px}
+@media(forced-colors:active){body.game .choice input:checked+span,body.game .missionnav.active,body.game .phase button.active{outline:3px solid Highlight}body.game .mode-switch button.active{border:2px solid Highlight}}
+body.catalogue .hero .cta{border-color:var(--header-text)}
+.chart-key.target::after{border:0;height:2px;background:repeating-linear-gradient(90deg,var(--target) 0 9px,transparent 9px 12px,var(--target) 12px 14px,transparent 14px 17px)}
+.chart-key.breakeven::after{border:0;height:2px;background:repeating-linear-gradient(90deg,var(--breakeven) 0 9px,transparent 9px 13px)}
+body.game .mode-switch button.active{border-color:var(--action)}
+body.game .choice span{min-height:38px}
+/* A draft is a geometric preview, not a new experiment. */
+body.game .design-comparison{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+body.game .design-comparison>div{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--subtle)}
+body.game .design-comparison span{font-size:12px;color:var(--muted);display:block}
+body.game .design-comparison strong{font-size:18px;font-variant-numeric:tabular-nums;display:block}
+body.game .design-comparison.is-pending>div:nth-child(2){border:2px solid var(--boundary);padding:7px 9px}
+body.game .design-comparison p{grid-column:1/-1;font-weight:600;font-size:12px;color:var(--ink);margin:0}
+body.game .design-comparison.is-pending p{border-left:3px dashed var(--amber);padding-left:8px}
+body.game .response-context{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.4}
+body.game .temp-label{margin-top:12px;font-weight:650}
+body.game .previous-outline{width:15px;height:15px;border:2px dashed var(--point);border-radius:50%;display:inline-block}
+</style>
+<script data-shared-design="themes.js">
+/* Shared appearance preferences; independent of game progress and assessment. */
+(function(){
+ const key='heat-transfer-games-theme-v1';
+ const valid=['laboratory','engineering','classroom','monochrome'];
+ let current='laboratory';
+ try{const stored=localStorage.getItem(key);if(valid.includes(stored))current=stored}catch{}
+ const root=document.documentElement;
+ root.dataset.theme=current;
+ window.htColor=function(name){return getComputedStyle(root).getPropertyValue('--'+name).trim()};
+ window.htMark=function(ctx,x,y,type,r,color){
+  ctx.save();ctx.beginPath();ctx.lineWidth=2;ctx.strokeStyle=color;ctx.fillStyle=color;
+  if(type==='square'){ctx.rect(x-r,y-r,2*r,2*r);ctx.fillStyle=window.htColor('surface');ctx.fill();ctx.stroke()}
+  else{ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();ctx.strokeStyle=window.htColor('surface');ctx.stroke()}
+  ctx.restore();
+ };
+ function connect(){
+  const picker=document.getElementById('themePicker');
+  if(!picker)return;
+  picker.value=current;
+  picker.addEventListener('change',()=>{
+   if(!valid.includes(picker.value))return;
+   current=picker.value;root.dataset.theme=current;
+   try{localStorage.setItem(key,current)}catch{}
+   window.dispatchEvent(new Event('resize')); // redraw responsive canvas illustrations
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',connect);else connect();
+})();
+</script>
+</head>
+<body class="game">
+<header class="top"><div class="topinner"><div class="brand">Heat Transfer Engineering Games <span>HT-G01 · Steady-State Conduction · Interface V0.4</span></div><div class="topactions"><label class="theme-control" for="themePicker">Appearance <select id="themePicker"><option value="laboratory">Accessible Laboratory</option><option value="engineering">Accessible Engineering</option><option value="classroom">High-Contrast Classroom</option><option value="monochrome">Monochrome</option></select></label><button id="exportBtn">Export record</button><button id="importBtn">Import record</button><button id="helpBtn">How to play</button><button id="resetBtn">Reset game</button><input type="file" accept=".json,application/json" id="importFile" hidden></div></div></header>
+<main class="shell">
+<section class="hero"><div><div class="eyebrow">Thermal engineering laboratory</div><h1>The Insulation Paradox</h1><p class="subtitle">Make a prediction. Test the physics. Design a better thermal system.</p></div><div class="mode-switch" role="group" aria-label="Game mode"><button id="challengeTab" class="active">Challenge</button><button id="exploreTab">Explore</button></div></section>
+<div id="storageNotice" class="notice" hidden>Browser storage is unavailable. Export your record before closing this page.</div>
+<nav id="missionNav" class="nav" aria-label="Engineering missions"></nav>
+<section id="brief" class="brief"></section>
+<section class="work">
+<article class="panel controls"><div class="panelhead"><h2>Design controls</h2><span id="controlBadge" class="badge">Proposed</span></div><div id="controls"></div><div class="statusbar"><button id="resetStep" class="small ghost">Reset mission</button><span class="progress" id="attemptCount"></span></div></article>
+<article class="panel"><div class="panelhead"><h2>Thermal system</h2><span id="viewBadge" class="badge blue">Tested design</span></div><div id="designComparison" class="design-comparison" hidden><div><span>Last tested thickness</span><strong id="testedThickness"></strong></div><div><span>Proposed thickness</span><strong id="proposedThickness"></strong></div><p id="previewStatus" role="status"></p></div><div class="diagram-wrap"><canvas id="diagram" role="img" aria-label="Cross-sectional diagram of the tested cylinder, insulation and outward heat transfer"></canvas></div><div class="legend"><span><i class="sw s-hot"></i> Hot cylinder (solid)</span><span><i class="sw s-ins"></i> Coating (hatched)</span><span id="flowLegend"><i class="sw s-conv" aria-hidden="true">→</i> Outward heat flow</span><span id="previousOutline" hidden><i class="previous-outline" aria-hidden="true"></i> Previous outer radius (dashed)</span></div><div id="geometry" class="geom"></div><div id="temperatureLabel" class="smalltext temp-label"></div><div id="tempReadout"></div></article>
+<article class="panel response"><div class="panelhead"><h2>System response</h2><span id="responseBadge" class="badge blue">Baseline</span></div><p id="responseContext" class="response-context"></p><div id="metrics" class="metrow"></div><div class="row between"><h3>Heat loss vs. thickness</h3><small>W/m · mm</small></div><canvas class="chart" id="chart" role="img" aria-describedby="chartLegend markerInfo" aria-label="Heat loss versus insulation thickness"></canvas><div id="chartLegend" class="legend"></div><div id="markerInfo" class="smalltext" style="margin-top:8px"></div><details class="data-details"><summary>View plotted values as a table</summary><div id="plotData"></div></details><hr><div class="row between"><h3>Thermal resistances</h3><small>m·K/W</small></div><div id="resistance" class="res"></div><div id="responseNote" class="resultnote"></div></article>
+</section>
+<section id="challengeActions" class="predict">
+<article class="panel" id="predictPanel"><h2>Predict &amp; experiment</h2><p id="compareLabel"></p><fieldset style="border:0;margin:0;padding:0"><legend class="smalltext" style="margin-top:8px">Heat loss compared with the last tested design will (±0.1% is similar):</legend><div class="choices" id="choices"><label class="choice"><input type="radio" name="prediction" value="increase"><span>Increase ↑</span></label><label class="choice"><input type="radio" name="prediction" value="decrease"><span>Decrease ↓</span></label><label class="choice"><input type="radio" name="prediction" value="same"><span>Stay similar ≈</span></label></div></fieldset><label for="reason">Why do you expect this change?</label><textarea id="reason" placeholder="Explain your prediction in terms of thermal resistance."></textarea><div class="statusbar"><button id="runBtn" class="primary">Commit &amp; run experiment</button><button id="hintBtn" class="small ghost">Request hint</button></div><div id="runError" class="error" role="alert"></div><div id="hintText" class="hint"></div></article>
+<article class="panel" id="submitPanel"><h2>Explain &amp; submit design</h2><div id="feedback" class="feedback" aria-live="polite">Run your first experiment to receive feedback.</div><div id="answerFields"></div><label for="reflection" id="reflectionLabel">Explain your final design</label><textarea id="reflection" placeholder="Use evidence from your experiments to justify your design."></textarea><div class="statusbar"><button id="submitBtn" class="dark">Submit tested design</button><span id="submitSummary" class="progress"></span></div><div id="submitError" class="error" role="alert"></div><div id="completion" style="margin-top:12px"></div></article>
+</section>
+<section id="exploreNote" class="panel" style="margin-top:14px" hidden><h2>Explore the competing resistances</h2><p style="margin-top:5px">Try changing one parameter at a time. Critical radius depends on conductivity and external convection, not on the initial radius. Compare the peak with the nontrivial break-even point. The displayed curve, controls and markers update immediately.</p><details style="margin-top:9px"><summary>Governing equations and assumptions</summary><div style="margin-top:8px;font-size:13px;color:var(--muted)">For a one-metre cylinder: R′<sub>ins</sub> = ln(r<sub>o</sub>/r<sub>b</sub>)/(2πk), R′<sub>conv</sub> = 1/(2πhr<sub>o</sub>), q′ = (T<sub>b</sub> − T<sub>∞</sub>)/(R′<sub>ins</sub> + R′<sub>conv</sub>), r<sub>c</sub> = k/h. The model assumes steady radial conduction, constant k and h, imposed inner coating temperature, perfect thermal contact and no radiation or axial heat loss.</div></details></section>
+<section class="bottom"><article id="logPanel" class="panel"><div class="panelhead"><h2>Experiment record</h2><span id="logCount" class="badge"></span></div><div id="log"></div></article></section>
+<footer class="footer">Educational model · Fixed cylinder surface temperature · Constant k and h · No radiation or end effects. Not an electrical or industrial safety design tool. <span id="saveStatus"></span></footer>
+</main>
+<dialog id="help"><h2>How to play</h2><p>In Challenge, change the proposed thickness or material, predict the direction of heat loss compared with the <strong>last tested design</strong>, and explain your prediction. The proposed geometry updates immediately. Heat flow, temperatures, heat loss and the graph remain at the last tested design; commit to reveal the new result. Record what you learned and submit an evidence-based final design.</p><p>Explore reveals the full curve immediately. Use it freely, or begin with Challenge for an independent diagnostic. The mission objectives are checked numerically; written reasoning is saved for instructor review.</p><p>Progress is stored locally when browser policy allows. Export a JSON record before closing the page or changing devices. The browser game contains its own answers and is not a secure examination.</p><button id="closeHelp" class="primary">Got it</button></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), fmt=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'—', esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const VERSION='0.1', STORAGE='G01-insulation-paradox-v01', EPS=1e-8;
+const PHYSICS={
+  calc(p){
+    const {r,k,h,t,tb,ta}=p;
+    if(![r,k,h,t,tb,ta].every(Number.isFinite)||r<=0||k<=0||h<=0||t<0||tb<=ta)throw Error('Invalid physical parameters');
+    const rb=r/1000,ro=(r+t)/1000,ri=Math.log(ro/rb)/(2*Math.PI*k),re=1/(2*Math.PI*h*ro);
+    const q=(tb-ta)/(ri+re),q0=2*Math.PI*h*rb*(tb-ta),rc=k/h*1000;
+    return {q,q0,ri,re,rc,tc:rc>r?rc-r:null,outer:r+t,volume:Math.PI*((r+t)**2-r*r),surface:ta+q*re,pct:(q/q0-1)*100};
+  },
+  breakEven(p){
+    const {r,k,h}=p,rc=k/h*1000;if(rc<=r)return null;
+    const f=x=>Math.log(x/r)/k+1000/(h*x)-1000/(h*r);
+    let lo=rc,hi=2*rc;
+    for(let i=0;i<100&&f(hi)<0;i++)hi*=2;
+    if(!Number.isFinite(hi)||f(hi)<0)return null;
+    for(let i=0;i<90;i++){const m=(lo+hi)/2;if(f(m)<0)lo=m;else hi=m;}
+    return (lo+hi)/2;
+  }
+};
+const BASE={r:10,k:.2,h:10,t:0,tb:90,ta:30};
+const SC={
+ m1:{mission:1,title:'The Unexpected Heat Loss',short:'Discover the critical radius',desc:'A facility has coated a hot pipe with an experimental material. Investigate the first 5 mm of coating, then locate the maximum heat loss and explain why it occurs.',target:'Locate maximum heat loss',constraint:'0–50 mm coating · 1 mm increments',base:BASE,max:50,first:5},
+ m2a:{mission:2,title:'The Energy Conservation Challenge',short:'Diagnose the break-even point',desc:'The facility wants to save energy, not merely move beyond the heat-loss peak. Find the first positive 1 mm grid thickness at which the heat loss is below that of the bare pipe.',target:'Find first net energy saving',constraint:'Fixed k = 0.20 W/(m·K) · 0–100 mm',base:BASE,max:100,first:20},
+ m2b:{mission:2,title:'The Energy Conservation Challenge',short:'Design with limited material',desc:'Choose between two coating materials. Achieve at least a 20% reduction in heat loss from the bare pipe while minimizing the annular volume of coating per metre.',target:'≥20% heat loss reduction',constraint:'Minimize coating volume · 0–100 mm',base:BASE,max:100,first:5,materials:[.2,.05]},
+ m3:{mission:3,title:'Keep the Cable Cool',short:'Maximize heat rejection',desc:'A model conductor must receive at least 2 mm of electrically insulating coating. At a fixed surface temperature, find a compliant thickness that rejects the most heat. This is an idealized thermal problem, not an electrical safety specification.',target:'Maximize heat rejection',constraint:'Minimum 2 mm coating · 0–12 mm',base:{r:2,k:.2,h:25,t:0,tb:80,ta:30},max:12,first:2,min:2}
+};
+const keys=Object.keys(SC), hints=[
+ 'Which resistance changes when the outer surface radius increases? Consider the area available for convection.',
+ 'The insulation resistance rises with thickness. The external convection resistance falls. Which change is larger near the tested radius?',
+ 'At an interior maximum, the derivative of total thermal resistance with respect to outer radius is zero. The theoretical radius is k/h.',
+ 'Compare heat loss to the bare reference, not just to the previous experiment or the peak. For material use compare the annular area.'
+];
+function blankStep(id){return {attempts:[],draft:{...SC[id].base,t:SC[id].first},hintCount:0,reason:'',prediction:'',reflection:'',radiusAnswer:'',thicknessAnswer:'',completion:null}}
+function fresh(){return {schemaVersion:1,gameVersion:VERSION,scenarioVersion:1,mode:'challenge',active:'m1',explore:{...BASE,t:10},steps:Object.fromEntries(keys.map(id=>[id,blankStep(id)]))}}
+let state=fresh(), storageOK=true;
+function validExplore(p){return p&&[2,5,10,20,30].includes(p.r)&&[.05,.1,.2,.3].includes(p.k)&&[5,10,25,50].includes(p.h)&&Number.isInteger(p.t)&&p.t>=0&&p.t<=100&&Number.isFinite(p.tb)&&p.tb===90&&p.ta===30}
+function allowed(id,p){const s=SC[id];return p&&p.r===s.base.r&&p.h===s.base.h&&p.tb===s.base.tb&&p.ta===s.base.ta&&(s.materials||[s.base.k]).includes(p.k)&&Number.isInteger(p.t)&&p.t>=0&&p.t<=s.max}
+const copy=p=>({r:p.r,k:p.k,h:p.h,t:p.t,tb:p.tb,ta:p.ta});
+const bounded=v=>String(v??'').slice(0,4000);
+function outcome(a,b){const diff=(a-b)/b;return Math.abs(diff)<=0.001?'same':diff>0?'increase':'decrease'}
+function bestGrid(id){
+ const s=SC[id];let best=null;
+ for(const k of s.materials||[s.base.k])for(let t=0;t<=s.max;t++){
+  const p={...s.base,k,t},c=PHYSICS.calc(p);
+  if(id==='m2a'&&t>0&&c.q<c.q0-EPS)return {p,c};
+  if(id==='m2b'&&c.q<=.8*c.q0+EPS&&(!best||c.volume<best.c.volume))best={p,c};
+  if((id==='m1'||id==='m3')&&t>=(s.min||0)&&(!best||c.q>best.c.q))best={p,c};
+ }
+ return best;
+}
+function assess(id,p,answers){
+ const c=PHYSICS.calc(p),best=bestGrid(id);
+ if(id==='m1'){let correct=p.t===best.p.t&&Math.abs(Number(answers.radiusAnswer)-c.rc)<=.5&&Math.abs(Number(answers.thicknessAnswer)-c.tc)<=.5&&answers.radiusAnswer!==''&&answers.thicknessAnswer!=='';return {ok:correct,optimal:correct,message:correct?'Maximum identified. Your explanation is saved for instructor review.':'The selected design or entered dimensions do not locate the maximum. Continue investigating.'}}
+ if(id==='m2a'){let correct=p.t===best.p.t;return {ok:correct,optimal:correct,message:correct?'First energy-saving grid thickness found. Continue to the material selection phase.':c.q>=c.q0?'This design has not reduced heat loss below the bare pipe.':'This design saves energy, but a thinner grid design can also do so.'}}
+ if(id==='m2b'){let ok=c.q<=.8*c.q0+EPS,optimal=ok&&Math.abs(c.volume-best.c.volume)<EPS;return {ok,optimal,message:optimal?'Thermal target met with the minimum attainable coating volume.':ok?'Thermal target met. A feasible design using less coating exists; you can improve and resubmit.':'Heat loss remains above the 20% reduction target.'}}
+ let feasible=p.t>=SC[id].min,optimal=feasible&&p.t===best.p.t;return {ok:optimal,optimal,message:!feasible?'The coating does not meet the minimum 2 mm mission constraint.':optimal?'Maximum heat rejection achieved within the coating constraint.':'The design satisfies the minimum coating, but a feasible thickness rejects more heat.'}
+}
+function sanitize(raw){
+ if(!raw||raw.schemaVersion!==1||raw.gameVersion!==VERSION||!raw.steps)throw Error('This record is not a compatible HT-G01 V0.1 export.');
+ const out=fresh();out.mode=raw.mode==='explore'?'explore':'challenge';out.active=keys.includes(raw.active)?raw.active:'m1';if(validExplore(raw.explore))out.explore=copy(raw.explore);
+ for(const id of keys){
+  const src=raw.steps[id],dst=out.steps[id];if(!src||!Array.isArray(src.attempts)||src.attempts.length>2000)throw Error('Invalid mission record.');
+  let prev=SC[id].base;
+  for(const a of src.attempts){
+   if(!a||!allowed(id,a.p)||!['increase','decrease','same'].includes(a.prediction)||typeof a.reason!=='string')throw Error('Invalid attempt in '+id);
+   const c=PHYSICS.calc(a.p),previous=PHYSICS.calc(prev);
+   dst.attempts.push({p:copy(a.p),prediction:a.prediction,reason:bounded(a.reason),actual:outcome(c.q,previous.q),comparisonQ:previous.q,result:c,hints:Math.max(0,Math.min(4,Math.floor(Number(a.hints)||0)))});prev=a.p;
+  }
+  if(allowed(id,src.draft))dst.draft=copy(src.draft);
+  dst.hintCount=Math.max(0,Math.min(4,Math.floor(Number(src.hintCount)||0)));
+  for(const k of ['reason','reflection','radiusAnswer','thicknessAnswer'])dst[k]=bounded(src[k]);
+  dst.prediction=['increase','decrease','same'].includes(src.prediction)?src.prediction:'';
+  if(src.completion&&allowed(id,src.completion.p)&&dst.attempts.some(a=>JSON.stringify(a.p)===JSON.stringify(copy(src.completion.p)))){
+   const a={radiusAnswer:bounded(src.completion.radiusAnswer),thicknessAnswer:bounded(src.completion.thicknessAnswer),reflection:bounded(src.completion.reflection)};
+   const ev=assess(id,src.completion.p,a);if(ev.ok&&a.reflection.trim().length>=8)dst.completion={p:copy(src.completion.p),...a,...ev};
+  }
+ }
+ if(!out.steps.m2a.completion){out.steps.m2b=blankStep('m2b');if(out.active==='m2b')out.active='m2a'}
+ return out;
+}
+try{const raw=localStorage.getItem(STORAGE);if(raw)state=sanitize(JSON.parse(raw))}catch(e){try{localStorage.setItem(STORAGE+'-check','1');localStorage.removeItem(STORAGE+'-check')}catch{storageOK=false}}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(state));storageOK=true;$('saveStatus').textContent='Progress saved on this browser.'}catch{storageOK=false;$('saveStatus').textContent='Export required to retain progress.'}$('storageNotice').hidden=storageOK}
+let toastTimer;function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500)}
+function active(){return state.steps[state.active]}
+function accepted(){return active().attempts.at(-1)?.p||SC[state.active].base}
+function current(){return state.mode==='explore'?state.explore:accepted()}
+function draft(){return state.mode==='explore'?state.explore:active().draft}
+function canUseB(){return !!state.steps.m2a.completion}
+function done1(){return !!state.steps.m1.completion}function done2(){return !!state.steps.m2b.completion}function done3(){return !!state.steps.m3.completion}
+function mode(m){state.mode=m;render();save()}
+function go(id){if(id==='m2b'&&!canUseB())id='m2a';state.active=id;state.mode='challenge';render();save()}
+function renderNav(){
+ $('challengeTab').classList.toggle('active',state.mode==='challenge');$('exploreTab').classList.toggle('active',state.mode==='explore');
+ $('challengeTab').setAttribute('aria-pressed',state.mode==='challenge');$('exploreTab').setAttribute('aria-pressed',state.mode==='explore');
+ $('missionNav').hidden=state.mode==='explore';
+ const a=SC[state.active].mission;
+ const nav=[['m1','1','Unexpected heat loss',done1()],['m2a','2','Energy conservation',done2()],['m3','3','Keep the cable cool',done3()]];
+ $('missionNav').innerHTML=nav.map(([id,n,label,done])=>'<button class="missionnav '+(a===Number(n)?'active':'')+'" data-go="'+id+'" aria-current="'+(a===Number(n)?'step':'false')+'"><span class="num">'+n+'</span><span><strong>'+label+'</strong><small>'+ (done?'Completed':n==='2'&&canUseB()?'Phase B available':'Mission '+n)+'</small></span>'+(done?'<span class="done">✓</span>':'')+'</button>').join('');
+ $('missionNav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.go==='m2a'&&canUseB()?'m2b':b.dataset.go));
+}
+function renderBrief(){
+ if(state.mode==='explore'){$('brief').innerHTML='<div><h2>Virtual thermal laboratory</h2><p>Investigate how the cylinder radius, coating material and airflow influence heat transfer. The full curve and critical and break-even markers are visible.</p></div><div class="target"><small>Free exploration</small><strong>Build your intuition</strong><small>No scoring or time limit</small></div>';return}
+ const s=SC[state.active],progress=[done1(),done2(),done3()].filter(Boolean).length;
+ $('brief').innerHTML='<div><div class="row" style="margin-bottom:5px"><span class="badge blue">Mission '+s.mission+' of 3</span><small>'+progress+' completed</small></div><h2>'+esc(s.title)+'</h2><p>'+esc(s.desc)+'</p>'+(s.mission===2?'<div class="phase"><button data-phase="m2a" class="'+(state.active==='m2a'?'active':'')+'">A · Break-even '+(canUseB()?'✓':'')+'</button><button data-phase="m2b" class="'+(state.active==='m2b'?'active':'')+'" '+(!canUseB()?'disabled':'')+'>B · Material selection</button></div>':'')+'</div><div class="target"><small>Engineering objective</small><strong>'+esc(s.target)+'</strong><small>'+esc(s.constraint)+'</small></div>';
+ $('brief').querySelectorAll('[data-phase]').forEach(b=>b.onclick=()=>go(b.dataset.phase));
+}
+function selectField(label,id,values,value,labels){return '<div class="field"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+values.map((v,i)=>'<option value="'+v+'" '+(v===value?'selected':'')+'>'+esc(labels?labels[i]:v)+'</option>').join('')+'</select></div>'}
+function renderControls(){
+ const p=draft(),exp=state.mode==='explore',s=SC[state.active],max=exp?100:s.max,locked=!exp&&active().attempts.length===0&&['m1','m3'].includes(state.active);
+ const materials=exp?[.05,.1,.2,.3]:s.materials||[];
+ $('controlBadge').textContent=exp?'Live controls':'Proposed design';
+ let html=materials.length?selectField('Coating conductivity, k (W/m·K)','material',materials,p.k,materials.map(k=>k.toFixed(2)+' · '+(k===.05?'Low-k model':k===.2?'High-k model':'Model material'))):'';
+ if(exp){html+=selectField('Bare cylinder radius (mm)','radius',[2,5,10,20,30],p.r)+selectField('External convection, h (W/m²·K)','convection',[5,10,25,50],p.h)}
+ html+='<div class="field"><div class="fieldrow"><label for="thickness">Coating thickness (mm)</label><input id="thickness" type="number" min="0" max="'+max+'" step="1" value="'+p.t+'" '+(locked?'disabled':'')+' aria-label="Coating thickness in millimetres"></div><input type="range" id="thicknessRange" aria-label="Coating thickness slider" min="0" max="'+max+'" step="1" value="'+p.t+'" '+(locked?'disabled':'')+'><div class="rangebound"><span>0 mm</span><span>'+max+' mm</span></div>'+(locked?'<small>First trial: the specified coating is fixed. Predict and commit this trial before adjusting thickness.</small>':'')+'</div>';
+ html+='<hr><h3 style="margin-bottom:8px">Operating conditions</h3><dl class="fixed"><dt>Bare radius</dt><dd id="fixedR">'+p.r+' mm</dd><dt>Surface temperature</dt><dd>'+p.tb+' °C</dd><dt>Ambient temperature</dt><dd>'+p.ta+' °C</dd><dt>Conductivity</dt><dd id="fixedK">'+p.k.toFixed(2)+' W/(m·K)</dd><dt>External convection</dt><dd id="fixedH">'+p.h+' W/(m²·K)</dd></dl>';
+ if(!exp&&s.min)html+='<div class="pending">Final design must have at least '+s.min+' mm of coating.</div>';
+ $('controls').innerHTML=html;
+ function changed(){ $('fixedR').textContent=p.r+' mm';$('fixedK').textContent=p.k.toFixed(2)+' W/(m·K)';$('fixedH').textContent=p.h+' W/(m²·K)'; if(exp)renderOutputs();else{renderGeometryPreview();refreshActionLabels();$('runError').textContent='';$('submitError').textContent=''}save()}
+ for(const [id,k] of [['material','k'],['radius','r'],['convection','h']])if($(id))$(id).onchange=()=>{p[k]=Number($(id).value);changed()};
+ $('thicknessRange').oninput=()=>{p.t=Number($('thicknessRange').value);$('thickness').value=p.t;changed()};
+ $('thickness').oninput=()=>{const v=$('thickness').valueAsNumber;if(Number.isInteger(v)&&v>=0&&v<=max){p.t=v;$('thicknessRange').value=v;changed()}};
+ $('thickness').onchange=()=>{const v=$('thickness').valueAsNumber;if(!Number.isInteger(v)||v<0||v>max){$('thickness').value=p.t;toast('Enter a whole number from 0 to '+max+' mm.')}};
+ $('resetStep').textContent=exp?'Reset laboratory':'Reset mission';$('attemptCount').textContent=exp?'Live simulation':active().attempts.length+' experiments';
+}
+function prepareCanvas(id){
+ const el=$(id),r=el.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,r.width),h=Math.max(1,r.height);
+ el.width=Math.round(w*d);el.height=Math.round(h*d);const ctx=el.getContext('2d');ctx.scale(d,d);return {ctx,w,h};
+}
+function drawDiagram(p,c,previous=null){
+ const {ctx,w,h}=prepareCanvas('diagram'),cx=w/2,cy=h/2-4,limit=Math.min(w*.33,h*.34);
+ // Use a common scale for proposed and previous radii while a trial is pending.
+ const scale=limit/Math.max(p.r+p.t,previous?previous.r+previous.t:0),rad=(p.r+p.t)*scale,inner=p.r*scale;
+ const outer=p.r+p.t;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle=window.htColor('diagram');ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle=window.htColor('graph-grid');ctx.lineWidth=.8;for(let x=10;x<w;x+=20){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=10;y<h;y+=20){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ const circle=(radius,fill,stroke)=>{ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.lineWidth=1.4;ctx.strokeStyle=stroke;ctx.stroke()}};
+ if(p.t>0){
+  circle(rad,window.htColor('coat'),window.htColor('diagram-stroke'));
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);ctx.arc(cx,cy,inner,0,Math.PI*2,true);ctx.clip();
+  ctx.strokeStyle=window.htColor('hatch');ctx.lineWidth=1.6;for(let x=cx-rad*2;x<cx+rad*2;x+=9){ctx.beginPath();ctx.moveTo(x,cy-rad);ctx.lineTo(x+rad*2,cy+rad);ctx.stroke()}ctx.restore()
+ }
+ circle(inner,window.htColor('core'),window.htColor('diagram-stroke'));
+ if(previous&&previous.r+previous.t!==outer){
+  // Neutral dashed outline indicates the previous geometry, not a thermal result.
+  const rr=(previous.r+previous.t)*scale;ctx.save();ctx.beginPath();ctx.arc(cx,cy,rr,0,Math.PI*2);
+  ctx.strokeStyle=window.htColor('surface');ctx.lineWidth=4;ctx.setLineDash([6,4]);ctx.stroke();
+  ctx.strokeStyle=window.htColor('point');ctx.lineWidth=2;ctx.stroke();ctx.restore();
+ }
+ if(c){
+ const arrows=12,al=Math.max(9,Math.min(29,17*c.q/c.q0));
+ for(let i=0;i<arrows;i++){const a=(i+.5)*Math.PI*2/arrows,rr=rad+7,x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr,ex=cx+Math.cos(a)*(rr+al),ey=cy+Math.sin(a)*(rr+al);ctx.strokeStyle=window.htColor('air');ctx.fillStyle=window.htColor('air');ctx.lineWidth=1.9;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke();ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-6*Math.cos(a-.55),ey-6*Math.sin(a-.55));ctx.lineTo(ex-6*Math.cos(a+.55),ey-6*Math.sin(a+.55));ctx.closePath();ctx.fill()}
+ }
+ ctx.strokeStyle=window.htColor('core-text');ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+inner,cy);ctx.stroke();if(p.t>0){ctx.strokeStyle=window.htColor('hatch');ctx.beginPath();ctx.moveTo(cx+inner,cy);ctx.lineTo(cx+rad,cy);ctx.stroke()}ctx.fillStyle=window.htColor('core-text');ctx.beginPath();ctx.arc(cx,cy,2.7,0,2*Math.PI);ctx.fill();ctx.fillStyle=window.htColor('ink');ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.fillText('rₒ = '+fmt(outer,0)+' mm',cx,Math.min(h-11,cy+Math.max(rad,previous?(previous.r+previous.t)*scale:0)+43));ctx.font='11px system-ui';ctx.fillStyle=window.htColor('muted');ctx.fillText(previous?'Geometry preview · common scale':'Radial proportions · auto-scaled view',cx,17);
+}
+function drawChart(p,c,full){
+ const {ctx,w,h}=prepareCanvas('chart'),s=SC[state.active],max=state.mode==='explore'?100:s.max;
+ const m={l:45,r:15,t:16,b:40},pw=Math.max(10,w-m.l-m.r),ph=h-m.t-m.b;
+ const curve=full?Array.from({length:201},(_,i)=>{const t=max*i/200;return {t,q:PHYSICS.calc({...p,t}).q}}):[];
+ const trials=state.mode==='challenge'?active().attempts.filter(a=>a.p.k===p.k).map(a=>({t:a.p.t,q:a.result.q})):[];
+ const vals=[c.q0,c.q,...curve.map(x=>x.q),...trials.map(x=>x.q)],target=state.mode==='challenge'&&state.active==='m2b'?.8*c.q0:null;if(target!==null)vals.push(target);
+ const peak=Math.max(...vals),step=peak>150?50:peak>70?20:peak>30?10:peak>15?5:peak>7?2:1,top=Math.ceil(peak*1.13/step)*step;
+ const x=t=>m.l+t/max*pw,y=q=>m.t+ph-q/top*ph;
+ ctx.clearRect(0,0,w,h);ctx.font='10px system-ui';ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){let q=top*i/4,yy=y(q);ctx.strokeStyle=window.htColor('graph-grid');ctx.beginPath();ctx.moveTo(m.l,yy);ctx.lineTo(w-m.r,yy);ctx.stroke();ctx.fillStyle=window.htColor('muted');ctx.textAlign='right';ctx.fillText(fmt(q,top<20?1:0),m.l-6,yy+3)}
+ ctx.strokeStyle=window.htColor('graph-axis');ctx.beginPath();ctx.moveTo(m.l,m.t);ctx.lineTo(m.l,h-m.b);ctx.lineTo(w-m.r,h-m.b);ctx.stroke();
+ for(let i=0;i<=4;i++){let t=max*i/4;ctx.fillStyle=window.htColor('muted');ctx.textAlign='center';ctx.fillText(fmt(t,Number.isInteger(t)?0:1),x(t),h-m.b+14)}
+ ctx.textAlign='center';ctx.fillText('Insulation thickness (mm)',m.l+pw/2,h-4);ctx.save();ctx.translate(10,m.t+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText("Heat loss (W/m)",0,0);ctx.restore();
+ function horizontal(q,color,dash){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(m.l,y(q));ctx.lineTo(w-m.r,y(q));ctx.stroke();ctx.setLineDash([])}
+ horizontal(c.q0,window.htColor('reference'),[7,4]);if(target!==null)horizontal(target,window.htColor('target'),[10,3,2,3]);
+ if(full){
+  const be=PHYSICS.breakEven(p),markers=[{t:c.tc,color:window.htColor('critical'),dash:[2,4],label:'C'},{t:be===null?null:be-p.r,color:window.htColor('breakeven'),dash:[9,4],label:'B'}];
+  for(let a of markers)if(a.t!==null&&a.t>=0&&a.t<=max){
+   ctx.strokeStyle=a.color;ctx.lineWidth=1.8;ctx.setLineDash(a.dash);ctx.beginPath();ctx.moveTo(x(a.t),m.t);ctx.lineTo(x(a.t),h-m.b);ctx.stroke();ctx.setLineDash([]);
+   ctx.fillStyle=a.color;ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(a.label,Math.max(m.l+6,Math.min(w-m.r-6,x(a.t))),11)
+  }
+  ctx.strokeStyle=window.htColor('curve');ctx.lineWidth=2.6;ctx.beginPath();curve.forEach((a,i)=>i?ctx.lineTo(x(a.t),y(a.q)):ctx.moveTo(x(a.t),y(a.q)));ctx.stroke()
+ }
+ for(let a of trials)window.htMark(ctx,x(a.t),y(a.q),'square',3.7,window.htColor('point'));
+ window.htMark(ctx,x(p.t),y(c.q),'circle',5.4,window.htColor('point'));
+ if(!full&&!trials.length){ctx.fillStyle=window.htColor('muted');ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillText('Commit a prediction to reveal your first point.',m.l+pw/2,m.t+ph*.54)}
+}
+function fullCurve(){return state.mode==='explore'||!!active().completion}
+function renderGeometryPreview(testedResult=null){
+ const exp=state.mode==='explore',tested=current(),proposed=draft(),pending=!exp&&!same(proposed,tested);
+ const geometry=pending?proposed:tested;
+ // Derive geometry only; never evaluate the uncommitted thermal response.
+ const outer=geometry.r+geometry.t,volume=Math.PI*(outer**2-geometry.r**2);
+ $('viewBadge').textContent=exp?'Live design':pending?'Proposed geometry':active().attempts.length?'Tested design':'Bare reference';
+ $('designComparison').hidden=exp;
+ $('testedThickness').textContent=fmt(tested.t,0)+' mm';
+ $('proposedThickness').textContent=fmt(proposed.t,0)+' mm';
+ const message=pending?'Experiment pending — predict and commit to reveal the response.':'The geometry and displayed response refer to the same design.';
+ if($('previewStatus').textContent!==message)$('previewStatus').textContent=message;
+ $('designComparison').classList.toggle('is-pending',pending);
+ $('flowLegend').hidden=pending;
+ $('previousOutline').hidden=!pending||proposed.r+proposed.t===tested.r+tested.t;
+ $('diagram').setAttribute('aria-label',pending?'Proposed cylinder geometry, '+fmt(geometry.t,0)+' mm coating; thermal response not yet tested.':'Cylinder geometry and outward heat transfer, '+fmt(geometry.t,0)+' mm coating.');
+ $('geometry').innerHTML=[['Outer radius',fmt(outer,0)+' mm'],['Coating thickness',fmt(geometry.t,0)+' mm'],['Coating volume',fmt(volume,1)+' cm³/m'],['Cylinder radius',geometry.r+' mm']].map(([a,b])=>'<div><small>'+a+'</small><strong>'+b+'</strong></div>').join('');
+ $('temperatureLabel').textContent=exp?'Live temperatures':pending?'Temperatures — last tested design':active().attempts.length?'Temperatures — tested design':'Temperatures — bare reference';
+ $('responseContext').textContent=exp?'Live results for the current design.':(pending?'Experiment pending. ':'')+(active().attempts.length?'Showing last tested design: ':'Showing bare reference: ')+fmt(tested.t,0)+' mm · k = '+tested.k.toFixed(2)+' W/(m·K).';
+ drawDiagram(geometry,pending?null:(testedResult||PHYSICS.calc(tested)),pending?tested:null);
+}
+function renderOutputs(){
+ const p=current(),c=PHYSICS.calc(p),full=fullCurve(),exp=state.mode==='explore';
+ renderGeometryPreview(c);
+ $('responseBadge').textContent=exp?'Live':active().attempts.length?'Experiment '+active().attempts.length:'Bare reference';
+ $('tempReadout').innerHTML='<div class="temperature"></div><div class="row between"><small>Surface '+p.tb+' °C</small><small>Outer '+fmt(c.surface,1)+' °C</small><small>Air '+p.ta+' °C</small></div>';
+ $('metrics').innerHTML='<div class="metric primarymetric"><small>Heat loss</small><strong>'+fmt(c.q)+' <span class="unit">W/m</span></strong><small>Bare reference '+fmt(c.q0)+' W/m</small></div><div class="metric"><small>Change from bare</small><strong style="color:'+(c.pct>0.1?'var(--amber)':c.pct<-.1?'var(--teal)':'var(--ink)')+'">'+(c.pct>0?'+':'')+fmt(c.pct,1)+'<span class="unit">%</span></strong><small>'+ (c.pct>0.1?'Higher heat loss':c.pct<-.1?'Lower heat loss':'Bare condition')+'</small></div>';
+ const ins=100*c.ri/(c.ri+c.re);
+ $('resistance').innerHTML='<div class="bar" aria-label="Resistance fractions"><span style="width:'+ins+'%;background:repeating-linear-gradient(135deg,var(--coat) 0 4px,var(--hatch) 4px 6px)"></span><span style="width:'+(100-ins)+'%;background:var(--air)"></span></div><div class="reslabels"><span class="inscol">Conduction '+fmt(c.ri,3)+' ('+fmt(ins,1)+'%)</span><span class="convcol">Convection '+fmt(c.re,3)+' ('+fmt(100-ins,1)+'%)'+'</span></div><small>Total resistance: '+fmt(c.ri+c.re,3)+' m·K/W</small>';
+ const key=(style,label)=>'<span><i class="chart-key '+style+'" aria-hidden="true"></i>'+label+'</span>';
+ const past=state.mode==='challenge'?active().attempts.filter(a=>a.p.k===p.k):[];
+ $('chartLegend').innerHTML=key('reference','Bare reference · dashed')+key('point','Current tested point · circle')+
+  (full?key('curve','Model curve · solid')+key('critical','C · Critical · dotted')+key('breakeven','B · Break-even · long dash'):'')+
+  (past.length?key('trial','Past tests · squares'):'')+(!exp&&state.active==='m2b'?key('target','20% target · dash-dot'):'');
+ const plotRows=[['Bare reference',0,c.q0],['Current design',p.t,c.q],...past.map(a=>['Past test',a.p.t,a.result.q])];
+ if(!exp&&state.active==='m2b')plotRows.push(['20% target','—',.8*c.q0]);
+ if(full){const max=exp?100:SC[state.active].max;for(let i=0;i<=10;i++){const t=max*i/10;plotRows.push(['Model sample',t,PHYSICS.calc({...p,t}).q])}}
+ $('plotData').innerHTML='<table><caption>Heat loss values (model sampled at 10% thickness intervals when revealed)</caption><thead><tr><th scope="col">Series</th><th scope="col">Thickness (mm)</th><th scope="col">Heat loss (W/m)</th></tr></thead><tbody>'+plotRows.map(([name,t,q])=>'<tr><td>'+name+'</td><td>'+ (typeof t==='number'?fmt(t,1):t)+'</td><td>'+fmt(q)+'</td></tr>').join('')+'</tbody></table>';
+
+ if(full){const be=PHYSICS.breakEven(p),max=exp?100:SC[state.active].max;$('markerInfo').textContent='Theoretical critical radius '+fmt(c.rc,2)+' mm. '+(c.tc===null?'No positive critical thickness.':'Critical thickness '+fmt(c.tc,2)+' mm'+(c.tc>max?' (outside plot)':'')+'.')+' '+(be===null?'No nontrivial break-even radius.':'Break-even radius '+fmt(be,2)+' mm; thickness '+fmt(be-p.r,2)+' mm'+(be-p.r>max?' (outside plot)':'')+'.')}
+ else $('markerInfo').textContent='Each committed test adds a point. The full model curve and analytical markers are revealed after successful submission.';
+ const note=$('responseNote');note.className='resultnote '+(c.pct>.1?'warn':c.pct<-.1?'good':'');
+ note.textContent=c.pct>.1?'This tested design rejects more heat than the bare cylinder.':c.pct<-.1?'This tested design rejects less heat than the bare cylinder.':'The current tested design is the bare reference.';
+ drawChart(p,c,full);
+}
+function same(a,b){return ['r','k','h','t','tb','ta'].every(k=>a[k]===b[k])}
+function refreshActionLabels(){
+ if(state.mode==='explore')return;
+ const p=active().draft,prev=accepted(),a=active();
+ $('compareLabel').textContent='Proposed: '+p.t+' mm, k = '+p.k.toFixed(2)+' vs. last tested: '+prev.t+' mm, k = '+prev.k.toFixed(2)+' W/(m·K).';
+ $('submitSummary').textContent='Tested: '+prev.t+' mm · k = '+prev.k.toFixed(2);
+ $('runBtn').disabled= same(p,prev);
+ $('submitBtn').disabled=!a.attempts.length||!same(p,prev);
+ if(!same(p,prev))$('submitSummary').textContent='Run the proposed design first.';
+ $('hintBtn').disabled=a.hintCount>=hints.length;
+}
+function feedbackLast(){
+ const a=active(),last=a.attempts.at(-1),el=$('feedback');
+ if(!last){el.className='feedback';el.textContent='Run your first experiment to receive feedback.';return}
+ const correct=last.actual===last.prediction,delta=last.result.q-last.comparisonQ;
+ el.className='feedback '+(correct?'good':'warn');
+ el.innerHTML='<strong>'+(correct?'✓ Prediction matches the model.':'! Prediction and result differ — revise your explanation.')+'</strong>Heat loss changed from '+fmt(last.comparisonQ)+' to '+fmt(last.result.q)+' W/m ('+(delta>0?'+':'')+fmt(delta)+' W/m). Compare the total of both thermal resistances.';
+}
+function renderActions(){
+ const exp=state.mode==='explore';$('challengeActions').hidden=exp;$('exploreNote').hidden=!exp;$('logPanel').hidden=exp;if(exp)return;
+ const a=active(),isM1=state.active==='m1';
+ $('answerFields').innerHTML=isM1?'<div class="formgrid"><label>Critical radius (mm)<input type="number" min="0" step=".1" id="radiusAnswer" value="'+esc(a.radiusAnswer)+'"></label><label>Critical thickness (mm)<input type="number" min="0" step=".1" id="thicknessAnswer" value="'+esc(a.thicknessAnswer)+'"></label></div>':'';
+ if(isM1)for(const id of ['radiusAnswer','thicknessAnswer'])$(id).oninput=()=>{a[id]=$(id).value;save()};
+ document.querySelectorAll('[name=prediction]').forEach(r=>r.checked=r.value===a.prediction);$('reason').value=a.reason;$('reflection').value=a.reflection;
+ $('reflectionLabel').textContent=state.active==='m3'?'Explain your design and its effect at fixed electrical heating':state.active==='m2a'?'Distinguish critical thickness from break-even thickness':state.active==='m2b'?'Explain your material choice and volume efficiency':'Explain the maximum using both resistances';
+ $('hintText').innerHTML=a.hintCount?'<strong>Hint '+a.hintCount+' of '+hints.length+'</strong><p>'+esc(hints[a.hintCount-1])+'</p>':'';
+ $('runError').textContent='';$('submitError').textContent='';feedbackLast();refreshActionLabels();renderCompletion();
+}
+function renderCompletion(){
+ const a=active(),el=$('completion');if(!a.completion){el.innerHTML='';return}
+ const c=a.completion,next=state.active==='m1'?'m2a':state.active==='m2a'?'m2b':state.active==='m2b'?'m3':null;
+ el.innerHTML='<div class="feedback '+(c.optimal?'good':'warn')+'"><strong>'+ (c.optimal?'Mission objective achieved':'Feasible design achieved')+'</strong>'+esc(c.message)+'<div style="margin-top:5px"><small>Submitted '+c.p.t+' mm · k = '+c.p.k.toFixed(2)+' W/(m·K)</small></div></div>'+(next?'<button id="nextMission" class="primary small">Continue to '+(state.active==='m2a'?'Phase B':'next mission')+' →</button>':'<button class="primary small" id="finalExport">Export your mission record</button>');
+ if(next)$('nextMission').onclick=()=>go(next);else $('finalExport').onclick=exportRecord;
+}
+function renderLog(){
+ if(state.mode==='explore')return;
+ const list=active().attempts;$('logCount').textContent=list.length+' trials';$('log').innerHTML=!list.length?'<p>No experiments recorded. Commit a prediction to begin.</p>':'<div class="tablewrap"><table class="log"><thead><tr><th>Trial</th><th>Thickness</th><th>k (W/m·K)</th><th>Prediction</th><th>Heat loss (W/m)</th><th>vs. bare</th><th>Reason</th></tr></thead><tbody>'+[...list].reverse().map((a,i)=>'<tr><td>'+ (list.length-i)+'</td><td>'+a.p.t+' mm</td><td>'+a.p.k.toFixed(2)+'</td><td><span class="badge '+(a.prediction===a.actual?'good':'warn')+'">'+esc(a.prediction)+'</span></td><td>'+fmt(a.result.q)+'</td><td>'+fmt(a.result.pct,1)+'%</td><td class="reason">'+esc(a.reason)+'</td></tr>').join('')+'</tbody></table></div>';
+}
+function render(){renderNav();renderBrief();renderControls();renderActions();renderLog();renderOutputs();save()}
+function run(){
+ const a=active(),p=a.draft,prev=accepted();if(!allowed(state.active,p)||same(p,prev)){$('runError').textContent='Choose a different valid design.';return}
+ if(!a.prediction||a.reason.trim().length<8){$('runError').textContent='Select a prediction and enter a brief physical reason (at least 8 characters).';return}
+ const c=PHYSICS.calc(p),b=PHYSICS.calc(prev);
+ a.attempts.push({p:copy(p),prediction:a.prediction,reason:a.reason.trim(),actual:outcome(c.q,b.q),comparisonQ:b.q,result:c,hints:a.hintCount});a.reason='';a.prediction='';
+ render();toast('Experiment '+a.attempts.length+' recorded.');
+}
+function submit(){
+ const id=state.active,a=active(),p=accepted();
+ if(!a.attempts.length||!same(a.draft,p)){$('submitError').textContent='Test the proposed design before submitting.';return}
+ if(a.reflection.trim().length<8){$('submitError').textContent='Enter a short explanation supported by your experiments.';return}
+ const ev=assess(id,p,a);if(!ev.ok){$('submitError').textContent=ev.message;return}
+ a.completion={p:copy(p),radiusAnswer:a.radiusAnswer,thicknessAnswer:a.thicknessAnswer,reflection:a.reflection.trim(),...ev};render();toast(ev.optimal?'Objective achieved!':'Feasible design submitted.');
+}
+function exportRecord(){
+ const data={...state,exportedAt:new Date().toISOString(),completedMissions:[done1(),done2(),done3()].filter(Boolean).length};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='HT-G01_Experiment_Record.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Experiment record exported.');
+}
+$('challengeTab').onclick=()=>mode('challenge');$('exploreTab').onclick=()=>mode('explore');
+$('runBtn').onclick=run;$('submitBtn').onclick=submit;
+document.querySelectorAll('[name=prediction]').forEach(r=>r.onchange=()=>{active().prediction=r.value;$('runError').textContent='';save()});
+$('reason').oninput=()=>{active().reason=$('reason').value;$('runError').textContent='';save()};
+$('reflection').oninput=()=>{active().reflection=$('reflection').value;$('submitError').textContent='';save()};
+$('hintBtn').onclick=()=>{const a=active();if(a.hintCount<hints.length)a.hintCount++;$('hintText').innerHTML='<strong>Hint '+a.hintCount+' of '+hints.length+'</strong><p>'+esc(hints[a.hintCount-1])+'</p>';$('hintBtn').disabled=a.hintCount>=hints.length;save()};
+$('resetBtn').onclick=()=>{if(confirm('Clear all mission progress and exploration settings? Export your record first if needed.')){state=fresh();render();toast('Game reset.')}};
+$('resetStep').onclick=()=>{if(state.mode==='explore'){state.explore={...BASE,t:10};render();return}const id=state.active;if(active().attempts.length||active().completion){if(!confirm('Reset this mission stage and its experiment history?'+(id==='m2a'?' Phase B will also be cleared.':'')))return}state.steps[id]=blankStep(id);if(id==='m2a')state.steps.m2b=blankStep('m2b');render()};
+$('exportBtn').onclick=exportRecord;$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async()=>{const file=$('importFile').files[0];$('importFile').value='';if(!file)return;try{if(file.size>15000000)throw Error('Record is too large.');const next=sanitize(JSON.parse(await file.text()));if(confirm('Replace the current game progress with this record?')){state=next;render();toast('Record imported.')}}catch(e){toast('Import failed: '+e.message)}};
+$('helpBtn').onclick=()=>$('help').showModal();$('closeHelp').onclick=()=>$('help').close();
+window.addEventListener('resize',()=>{window.requestAnimationFrame(renderOutputs)});
+render();
+</script>
+</body>
+</html>

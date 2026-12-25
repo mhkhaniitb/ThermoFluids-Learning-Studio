@@ -1,0 +1,158 @@
+/* Shared design tokens: use these in future games and virtual laboratories. */
+:root {
+ color-scheme: light;
+ --ink:#18313b;--muted:#536b75;--line:#d9e4e5;--paper:#f3f7f7;
+ --white:#fff;--surface:#fff;--subtle:#edf4f3;--teal:#005f99;
+ --teal2:#e6f1fa;--teal-lite:var(--teal2);--amber:#964600;--amber2:#fff3e0;
+ --blue:#005f99;--blue2:#e8f3fc;--red:#964600;
+ --header:#16343b;--header-text:#f6fbfa;--header-muted:#b9d1d4;
+ --action:#005f99;--on-action:#fff;--focus:#005f99;--graph-grid:#dce5e7;
+ --graph-axis:#546975;--diagram:#f4f8f8;--r:16px;
+ --boundary:#627584;--core:#184c78;--core-text:#fff;--coat:#f4d5a0;--hatch:#805013;--diagram-stroke:#263b49;
+ --air:#005f99;--curve:#005f99;--reference:#495762;--target:#964600;--critical:#005f99;--breakeven:#964600;--point:#182c3e;
+ --hero-air:#c4e5ff;--hero-outline:#fff;--hero-coat:#f4d5a0;--hero-hatch:#805013;
+ --shadow:0 4px 22px #16353b0a;--font:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme="engineering"] {
+ color-scheme:dark;
+ --ink:#e5edf6;--muted:#b1c0d1;--line:#34475d;--paper:#101923;
+ --white:#182533;--surface:#182533;--subtle:#203145;--teal:#a5d8ff;
+ --teal2:#203a55;--amber:#ffbf79;--amber2:#432d1c;--blue:#a5d8ff;
+ --blue2:#203a55;--red:#ffbf79;--header:#0b141e;--header-text:#e5edf6;
+ --header-muted:#b1c0d1;--action:#a5d8ff;--on-action:#102438;--focus:#a5d8ff;
+ --graph-grid:#304359;--graph-axis:#91a7bc;--diagram:#111e2d;--r:8px;
+ --boundary:#a2b4c6;--core:#295477;--core-text:#fff;--coat:#f1c789;--hatch:#71451a;--diagram-stroke:#e5edf6;
+ --air:#a5d8ff;--curve:#a5d8ff;--reference:#b1c0d1;--target:#ffbf79;--critical:#a5d8ff;--breakeven:#ffbf79;--point:#fff;
+ --hero-air:#c4e5ff;--hero-outline:#fff;--hero-coat:#f1c789;--hero-hatch:#71451a;
+ --shadow:0 6px 22px #0002;
+}
+:root[data-theme="classroom"] {
+ color-scheme:light;
+ --ink:#202735;--muted:#454e5d;--line:#ccd1d9;--paper:#faf8f3;
+ --white:#fff;--surface:#fff;--subtle:#f0ede5;--teal:#244eb0;
+ --teal2:#e9efff;--amber:#99480c;--amber2:#fff0d8;--blue:#2459b6;
+ --blue2:#e9efff;--red:#99480c;--header:#233760;--header-text:#fff;
+ --header-muted:#dce5fb;--action:#244eb0;--on-action:#fff;--focus:#244eb0;
+ --graph-grid:#dce0e6;--graph-axis:#6d7788;--diagram:#f7f5ee;--r:12px;
+ --boundary:#5b6677;--core:#233760;--core-text:#fff;--coat:#f4d5a0;--hatch:#805013;--diagram-stroke:#202735;
+ --air:#244eb0;--curve:#244eb0;--reference:#454e5d;--target:#99480c;--critical:#244eb0;--breakeven:#99480c;--point:#202735;
+ --hero-air:#dce5fb;--hero-outline:#fff;--hero-coat:#f4d5a0;--hero-hatch:#805013;
+ --shadow:none;
+}
+:root[data-theme="monochrome"] {
+ color-scheme:light;
+ --ink:#171717;--muted:#444;--line:#c3c3c3;--paper:#f5f5f5;--white:#fff;--surface:#fff;--subtle:#eee;
+ --teal:#222;--teal2:#e9e9e9;--amber:#333;--amber2:#ececec;--blue:#222;--blue2:#e9e9e9;--red:#222;
+ --header:#202020;--header-text:#fff;--header-muted:#e5e5e5;--action:#222;--on-action:#fff;--focus:#111;
+ --graph-grid:#ddd;--graph-axis:#555;--diagram:#fafafa;--r:8px;--shadow:none;
+ --boundary:#555;--core:#353535;--core-text:#fff;--coat:#ddd;--hatch:#555;--diagram-stroke:#222;
+ --air:#333;--curve:#171717;--reference:#555;--target:#333;--critical:#222;--breakeven:#333;--point:#111;
+ --hero-air:#eee;--hero-outline:#fff;--hero-coat:#ddd;--hero-hatch:#555;
+}
+html body{background:var(--paper);color:var(--ink);font-family:var(--font)}
+.theme-control{display:flex;gap:7px;align-items:center;white-space:nowrap;font-size:12px;font-weight:650}
+.theme-control select{font:inherit;width:auto;max-width:100%;padding:7px 9px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.theme-control select:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[data-theme="engineering"] .theme-control select{border-color:var(--graph-axis)}
+/* Catalogue */
+body.catalogue header,body.catalogue .feature,body.catalogue .upcoming article{background:var(--surface)}
+body.catalogue .head{flex-wrap:wrap}
+body.catalogue .head nav{align-items:center;flex-wrap:wrap}
+body.catalogue .hero{background:var(--header);color:var(--header-text)}
+body.catalogue .hero p,body.catalogue .hero figure,body.catalogue .kicker{color:var(--header-muted)}
+body.catalogue .feature-visual,body.catalogue .edu{background:var(--subtle);border-color:var(--line)}
+body.catalogue .badge{color:var(--teal);background:var(--teal2)}
+body.catalogue .badge .dot{background:var(--teal)}
+body.catalogue .cta{background:var(--action);color:var(--on-action);border-color:var(--action)}
+body.catalogue .cta:hover{filter:brightness(.92)}
+body.catalogue .cta.secondary{background:var(--surface);color:var(--teal);border-color:var(--line)}
+body.catalogue .hero .cta{background:var(--action);color:var(--on-action);border-color:var(--action)}
+body.catalogue .feature,body.catalogue .upcoming article,body.catalogue .edu{box-shadow:var(--shadow)}
+/* Shared game surfaces */
+body.game header.top{background:var(--header);color:var(--header-text)}
+body.game .brand span{color:var(--header-muted)}
+body.game .topactions button{color:var(--header-text)}
+body.game .panel,body.game .brief,body.game .mode-switch,body.game .missionnav .num,
+body.game dialog,body.game button,body.game input,body.game select,body.game textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}
+body.game .topactions button{background:transparent;border-color:var(--graph-axis);color:var(--header-text)}
+body.game .topactions .theme-control{color:var(--header-text)}
+body.game .primary,body.game .dark,body.game .mode-switch button.active{background:var(--action);border-color:var(--action);color:var(--on-action)}
+body.game .missionnav.active,body.game .phase button.active{background:var(--teal2);border-color:var(--teal)}
+body.game .missionnav .num,body.game .phase button.active{color:var(--teal)}
+body.game .target,body.game .geom div,body.game .resultnote,body.game .pending,body.game .feedback,body.game .badge,body.game .log th{background:var(--subtle)}
+body.game .badge.blue{background:var(--blue2);color:var(--blue)}
+body.game .badge.good,body.game .resultnote.good,body.game .feedback.good,body.game .completed{background:var(--teal2);color:var(--teal)}
+body.game .badge.warn,body.game .resultnote.warn,body.game .feedback.warn,body.game .notice{background:var(--amber2);color:var(--amber)}
+body.game .metric.primarymetric{background:var(--teal2);border-color:var(--line)}
+body.game .diagram-wrap{background:var(--diagram);border-color:var(--line)}
+body.game #toast{background:var(--header);color:var(--header-text)}
+body.game .button.danger,body.game button.danger{color:var(--red)}
+body.game .theme-control select{background:var(--surface);color:var(--ink);border-color:var(--line)}
+body.game .topactions{align-items:center}
+body.game .missionnav,body.game .panel,body.game .brief{box-shadow:var(--shadow)}
+body.game button:not(:disabled):hover{border-color:var(--teal)}
+:root[data-theme="classroom"] body.game{font-size:16px}
+:root[data-theme="classroom"] body.game .panelhead h2{font-size:19px}
+:root[data-theme="classroom"] body.game .chart{height:260px}
+:root[data-theme="classroom"] body.game .diagram-wrap canvas{height:300px}
+:root[data-theme="classroom"] body.catalogue .hero h1{letter-spacing:-.035em}
+@media(max-width:760px){.theme-control{flex-wrap:wrap}body.catalogue .head nav{row-gap:10px}}
+
+/* Accessibility: colour is supplementary, never the sole encoding. */
+body.game button,body.game input:not([type=radio]):not([type=range]),body.game select,
+body.game textarea,body.game .choice span,body.game .theme-control select,
+body.catalogue .theme-control select,body.catalogue .cta.secondary{border-color:var(--boundary)}
+body.game .topactions button{border-color:var(--header-muted)}
+body.game .topactions .theme-control select{border-color:var(--boundary)}
+body.game .missionnav.active,body.game .phase button.active,body.game .choice input:checked + span{outline:2px solid var(--teal);outline-offset:-3px;font-weight:750}
+body.game .choice input:checked + span::after{content:" ✓";font-weight:800}
+body.game .choice input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
+body.game .mode-switch button.active{box-shadow:inset 0 -3px var(--on-action)}
+body.game .topactions button:focus-visible,body.catalogue .hero a:focus-visible{outline-color:var(--header-text)}
+body.game input[type=range]{appearance:none;background:transparent;height:24px;border:0}
+body.game input[type=range]::-webkit-slider-runnable-track{background:var(--surface);border:1px solid var(--boundary);border-radius:8px;height:8px}
+body.game input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--action);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--boundary);width:18px;height:18px;border-radius:50%;margin-top:-6px}
+body.game input[type=range]::-moz-range-track{background:var(--surface);border:1px solid var(--boundary);border-radius:8px;height:7px}
+body.game input[type=range]::-moz-range-thumb{background:var(--action);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--boundary);width:15px;height:15px;border-radius:50%}
+body.game .s-hot{background:var(--core);border:1px solid var(--diagram-stroke);width:13px;height:13px;border-radius:50%}
+body.game .s-ins,.res-conduction{background:repeating-linear-gradient(135deg,var(--coat) 0 4px,var(--hatch) 4px 6px);border:1px solid var(--boundary)}
+body.game .s-conv{background:none;color:var(--air);font-size:16px;line-height:1;width:auto;height:auto}
+body.game .res-convection{background:var(--air)}
+body.game .bar{height:15px;border:1px solid var(--boundary)}
+body.game .temperature{background:linear-gradient(90deg,#222,#868686,#ddd);border:1px solid var(--boundary)}
+body.game .inscol{color:var(--amber)}
+body.game .convcol{color:var(--blue)}
+body.game .feedback.good{border-left:4px solid var(--teal)}
+body.game .feedback.warn{border-left:4px dashed var(--amber)}
+body.game .error:not(:empty){border-left:3px solid var(--red);padding-left:7px;font-weight:650}
+.chart-key{display:inline-block;flex:none;width:24px;height:10px;position:relative;vertical-align:middle}
+.chart-key::after{content:"";display:block;position:absolute;left:0;right:0;top:4px;border-top:2px solid var(--curve)}
+.chart-key.reference::after{border-top:2px dashed var(--reference)}
+.chart-key.target::after{border-top:3px double var(--target)}
+.chart-key.critical::after{border-top:2px dotted var(--critical)}
+.chart-key.breakeven::after{border-top:2px dashed var(--breakeven)}
+.chart-key.point::after,.chart-key.trial::after{left:8px;right:auto;top:0;width:9px;height:9px;border:2px solid var(--point);border-radius:50%;background:var(--point)}
+.chart-key.trial::after{background:var(--surface);border-radius:1px}
+body.game .data-details{margin-top:12px}
+body.game .data-details summary{cursor:pointer;font-weight:650;color:var(--ink)}
+body.game .data-details table{width:100%;border-collapse:collapse;font-size:12px}
+body.game .data-details th,body.game .data-details td{text-align:right;padding:4px;border-bottom:1px solid var(--line)}
+body.game .data-details th:first-child,body.game .data-details td:first-child{text-align:left}
+:root[data-theme="monochrome"] body.game .chart{height:260px}
+@media(forced-colors:active){body.game .choice input:checked+span,body.game .missionnav.active,body.game .phase button.active{outline:3px solid Highlight}body.game .mode-switch button.active{border:2px solid Highlight}}
+body.catalogue .hero .cta{border-color:var(--header-text)}
+.chart-key.target::after{border:0;height:2px;background:repeating-linear-gradient(90deg,var(--target) 0 9px,transparent 9px 12px,var(--target) 12px 14px,transparent 14px 17px)}
+.chart-key.breakeven::after{border:0;height:2px;background:repeating-linear-gradient(90deg,var(--breakeven) 0 9px,transparent 9px 13px)}
+body.game .mode-switch button.active{border-color:var(--action)}
+body.game .choice span{min-height:38px}
+/* A draft is a geometric preview, not a new experiment. */
+body.game .design-comparison{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+body.game .design-comparison>div{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--subtle)}
+body.game .design-comparison span{font-size:12px;color:var(--muted);display:block}
+body.game .design-comparison strong{font-size:18px;font-variant-numeric:tabular-nums;display:block}
+body.game .design-comparison.is-pending>div:nth-child(2){border:2px solid var(--boundary);padding:7px 9px}
+body.game .design-comparison p{grid-column:1/-1;font-weight:600;font-size:12px;color:var(--ink);margin:0}
+body.game .design-comparison.is-pending p{border-left:3px dashed var(--amber);padding-left:8px}
+body.game .response-context{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.4}
+body.game .temp-label{margin-top:12px;font-weight:650}
+body.game .previous-outline{width:15px;height:15px;border:2px dashed var(--point);border-radius:50%;display:inline-block}
