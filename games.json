@@ -1,7 +1,74 @@
 [
-  {"id":"HT-G01","title":"The Insulation Paradox","domain":"heat-transfer","category":"concepts","order":10,"version":"0.4","status":"available","description":"Investigate why insulation can increase heat loss, locate the critical radius and design coatings for different thermal objectives.","file":"heat-transfer/concepts/HT-G01-The-Insulation-Paradox.html","scorm":"heat-transfer/scorm/HT-G01-The-Insulation-Paradox-SCORM-1.2.zip"},
-  {"id":"HT-G02","title":"The Fin Designer","domain":"heat-transfer","category":"concepts","order":20,"version":"","status":"planned","description":"Explore extended surfaces and balance heat dissipation against material use.","file":"","scorm":""},
-  {"id":"HT-G03","title":"Beat the Clock","domain":"heat-transfer","category":"concepts","order":30,"version":"","status":"planned","description":"Investigate transient heating and cooling and choose an appropriate thermal model.","file":"","scorm":""},
-  {"id":"HT-G04","title":"Boundary Layer Explorer","domain":"heat-transfer","category":"concepts","order":40,"version":"","status":"planned","description":"Explore how fluid motion influences surface heat transfer.","file":"","scorm":""},
-  {"id":"HT-VL01","title":"Heat Transfer Through a Composite Wall","domain":"heat-transfer","category":"labs","order":10,"version":"","status":"in-development","description":"Investigate thermal resistance and the temperature distribution through a composite wall. Release pending review.","file":"","scorm":""}
+  {
+    "id": "FM-VL01",
+    "title": "New activity",
+    "domain": "fluid-mechanics",
+    "category": "labs",
+    "order": 10,
+    "version": "",
+    "status": "planned",
+    "description": "",
+    "file": "",
+    "scorm": ""
+  },
+  {
+    "id": "HT-G01",
+    "title": "The Insulation Paradox",
+    "domain": "heat-transfer",
+    "category": "concepts",
+    "order": 10,
+    "version": "0.4",
+    "status": "available",
+    "description": "Investigate why insulation can increase heat loss, locate the critical radius and design coatings for different thermal objectives.",
+    "file": "heat-transfer/concepts/HT-G01-The-Insulation-Paradox.html",
+    "scorm": "heat-transfer/scorm/HT-G01-The-Insulation-Paradox-SCORM-1.2.zip"
+  },
+  {
+    "id": "HT-G02",
+    "title": "The Fin Designer",
+    "domain": "heat-transfer",
+    "category": "concepts",
+    "order": 20,
+    "version": "",
+    "status": "planned",
+    "description": "Explore extended surfaces and balance heat dissipation against material use.",
+    "file": "",
+    "scorm": ""
+  },
+  {
+    "id": "HT-G03",
+    "title": "Beat the Clock",
+    "domain": "heat-transfer",
+    "category": "concepts",
+    "order": 30,
+    "version": "",
+    "status": "planned",
+    "description": "Investigate transient heating and cooling and choose an appropriate thermal model.",
+    "file": "",
+    "scorm": ""
+  },
+  {
+    "id": "HT-G04",
+    "title": "Boundary Layer Explorer",
+    "domain": "heat-transfer",
+    "category": "concepts",
+    "order": 40,
+    "version": "",
+    "status": "planned",
+    "description": "Explore how fluid motion influences surface heat transfer.",
+    "file": "",
+    "scorm": ""
+  },
+  {
+    "id": "HT-VL01",
+    "title": "Heat Transfer Through a Composite Wall",
+    "domain": "heat-transfer",
+    "category": "labs",
+    "order": 10,
+    "version": "",
+    "status": "in-development",
+    "description": "Investigate thermal resistance and the temperature distribution through a composite wall. Release pending review.",
+    "file": "",
+    "scorm": ""
+  }
 ]
