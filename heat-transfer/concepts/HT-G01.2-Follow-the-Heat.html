@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>HT-G01.2 · Follow the Heat</title>
+<style>*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--font)}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.3vw,40px);letter-spacing:-.035em;line-height:1.15;font-weight:720}h2{font-size:21px;letter-spacing:-.02em}h3{font-size:16px}p{color:var(--muted)}button,input,select{font:inherit;border:1px solid var(--boundary);border-radius:9px;padding:9px 12px;background:var(--surface);color:var(--ink)}button{cursor:pointer;font-weight:650}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.topinner{max-width:1536px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 28px}.brand{font-size:15px;font-weight:700;letter-spacing:.015em}.brand span{display:block;font-size:12px;font-weight:500}.topactions{display:flex;flex-wrap:wrap;gap:8px}.topactions button{font-size:12px;padding:8px 10px}.shell{max-width:1536px;margin:auto;padding:24px 28px 44px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}.eyebrow{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-bottom:7px}.subtitle{margin-top:6px}.mode-switch{display:flex;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;flex-shrink:0}.mode-switch button{border:none;padding:10px 15px;border-radius:8px;color:var(--muted)}.mission-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 18px}.missionnav{text-align:left;padding:10px 12px;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:13px}.missionnav .num{font-size:11px;padding:3px 6px;border:1px solid var(--boundary);border-radius:6px;align-self:flex-start}.missionnav small{display:block;color:var(--muted);font-size:11px}.missionnav.active{border:2px solid var(--teal);padding:9px 11px}.subcases{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.subcases button[aria-pressed=true]{background:var(--teal2);border:2px solid var(--teal)}.brief{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brief p{margin-top:6px;max-width:850px}.badge{border-radius:20px;padding:5px 10px;white-space:nowrap;font-size:12px;font-weight:650}.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);gap:16px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:17px;min-width:0}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.panelhead h2{font-size:18px}.diagram-wrap{border:1px solid var(--line);border-radius:10px;overflow:hidden}.diagram-wrap svg{display:block;width:100%;height:auto;font-family:var(--font)}.parameters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.param{border-radius:8px;background:var(--subtle);padding:10px;min-width:0}.param label,.field label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:4px}.param input{width:100%;min-width:0;padding:7px;font-weight:650}.param strong{font-size:18px;display:block;font-variant-numeric:tabular-nums}.param small{font-size:11px;color:var(--muted)}.assumption{font-size:12px;line-height:1.5;color:var(--muted);margin:13px 0 0}.qset{display:grid;gap:13px}.field{display:grid;gap:5px}.field>label{color:var(--ink);font-size:14px}.field select,.field input{width:100%;max-width:100%;min-width:0}.number{display:grid;grid-template-columns:1fr minmax(90px,auto);gap:8px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px;align-items:center}.primary{font-weight:750}.quiet{font-size:12px;color:var(--muted)}.result{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--subtle)}.result h3{margin-bottom:7px}.result .metric{background:var(--surface);border:1px solid var(--line);padding:12px;border-radius:8px;margin:9px 0}.metric strong{font-size:24px;color:var(--teal);font-variant-numeric:tabular-nums}.calculation{overflow-wrap:anywhere;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink)}.criterion{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:10px 0;border-top:1px solid var(--line)}.criterion p{grid-column:1/-1;font-size:13px;overflow-wrap:anywhere}.notice{padding:10px 12px;border-radius:8px;margin-bottom:12px}.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.score-grid div{background:var(--subtle);padding:12px;border-radius:9px}.score-grid strong{display:block;font-size:26px}.score-grid span{font-size:12px;color:var(--muted)}.review-row{display:flex;gap:12px;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}.review-row p{font-size:13px}.source{margin-top:22px;font-size:12px;color:var(--muted)}.invalid{color:var(--red);font-weight:650;font-size:13px}.equations{display:grid;gap:6px;margin-top:8px;color:var(--ink);font-size:13px}.coverage{margin:0 0 10px;color:var(--muted);font-size:13px}summary{cursor:pointer;font-weight:650;color:var(--ink)}details{margin-top:14px}.diagram-caption{font-size:12px;color:var(--muted);margin:6px 0}.review-detail{margin-top:5px}.result .warn{color:var(--amber)}.result .good{color:var(--teal)}.field input:disabled,.field select:disabled{opacity:.85}.statusline{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:1000px){.mission-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.topinner{padding:13px 15px;flex-direction:column;align-items:flex-start;gap:10px}.shell{padding:15px 12px 28px}.hero{flex-direction:column;align-items:flex-start;gap:12px}.mode-switch{width:100%}.mode-switch button{flex:1;padding:9px}.work{grid-template-columns:1fr}.brief{flex-direction:column;align-items:flex-start;gap:8px}.panel{padding:14px}.mission-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.score-grid{grid-template-columns:1fr 1fr 1fr}.score-grid strong{font-size:20px}}@media(max-width:380px){.parameters{grid-template-columns:1fr}.score-grid{grid-template-columns:1fr}.number{grid-template-columns:1fr}.theme-control{white-space:normal}}
+
+[hidden]{display:none!important}.param .param-label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:4px}
+</style>
+<style data-shared-design="themes.css">
+/* Shared design tokens: use these in future games and virtual laboratories. */
+:root {
+ color-scheme: light;
+ --ink:#18313b;--muted:#536b75;--line:#d9e4e5;--paper:#f3f7f7;
+ --white:#fff;--surface:#fff;--subtle:#edf4f3;--teal:#005f99;
+ --teal2:#e6f1fa;--teal-lite:var(--teal2);--amber:#964600;--amber2:#fff3e0;
+ --blue:#005f99;--blue2:#e8f3fc;--red:#964600;
+ --header:#16343b;--header-text:#f6fbfa;--header-muted:#b9d1d4;
+ --action:#005f99;--on-action:#fff;--focus:#005f99;--graph-grid:#dce5e7;
+ --graph-axis:#546975;--diagram:#f4f8f8;--r:16px;
+ --boundary:#627584;--core:#184c78;--core-text:#fff;--coat:#f4d5a0;--hatch:#805013;--diagram-stroke:#263b49;
+ --air:#005f99;--curve:#005f99;--reference:#495762;--target:#964600;--critical:#005f99;--breakeven:#964600;--point:#182c3e;
+ --hero-air:#c4e5ff;--hero-outline:#fff;--hero-coat:#f4d5a0;--hero-hatch:#805013;
+ --shadow:0 4px 22px #16353b0a;--font:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme="engineering"] {
+ color-scheme:dark;
+ --ink:#e5edf6;--muted:#b1c0d1;--line:#34475d;--paper:#101923;
+ --white:#182533;--surface:#182533;--subtle:#203145;--teal:#a5d8ff;
+ --teal2:#203a55;--amber:#ffbf79;--amber2:#432d1c;--blue:#a5d8ff;
+ --blue2:#203a55;--red:#ffbf79;--header:#0b141e;--header-text:#e5edf6;
+ --header-muted:#b1c0d1;--action:#a5d8ff;--on-action:#102438;--focus:#a5d8ff;
+ --graph-grid:#304359;--graph-axis:#91a7bc;--diagram:#111e2d;--r:8px;
+ --boundary:#a2b4c6;--core:#295477;--core-text:#fff;--coat:#f1c789;--hatch:#71451a;--diagram-stroke:#e5edf6;
+ --air:#a5d8ff;--curve:#a5d8ff;--reference:#b1c0d1;--target:#ffbf79;--critical:#a5d8ff;--breakeven:#ffbf79;--point:#fff;
+ --hero-air:#c4e5ff;--hero-outline:#fff;--hero-coat:#f1c789;--hero-hatch:#71451a;
+ --shadow:0 6px 22px #0002;
+}
+:root[data-theme="classroom"] {
+ color-scheme:light;
+ --ink:#202735;--muted:#454e5d;--line:#ccd1d9;--paper:#faf8f3;
+ --white:#fff;--surface:#fff;--subtle:#f0ede5;--teal:#244eb0;
+ --teal2:#e9efff;--amber:#99480c;--amber2:#fff0d8;--blue:#2459b6;
+ --blue2:#e9efff;--red:#99480c;--header:#233760;--header-text:#fff;
+ --header-muted:#dce5fb;--action:#244eb0;--on-action:#fff;--focus:#244eb0;
+ --graph-grid:#dce0e6;--graph-axis:#6d7788;--diagram:#f7f5ee;--r:12px;
+ --boundary:#5b6677;--core:#233760;--core-text:#fff;--coat:#f4d5a0;--hatch:#805013;--diagram-stroke:#202735;
+ --air:#244eb0;--curve:#244eb0;--reference:#454e5d;--target:#99480c;--critical:#244eb0;--breakeven:#99480c;--point:#202735;
+ --hero-air:#dce5fb;--hero-outline:#fff;--hero-coat:#f4d5a0;--hero-hatch:#805013;
+ --shadow:none;
+}
+:root[data-theme="monochrome"] {
+ color-scheme:light;
+ --ink:#171717;--muted:#444;--line:#c3c3c3;--paper:#f5f5f5;--white:#fff;--surface:#fff;--subtle:#eee;
+ --teal:#222;--teal2:#e9e9e9;--amber:#333;--amber2:#ececec;--blue:#222;--blue2:#e9e9e9;--red:#222;
+ --header:#202020;--header-text:#fff;--header-muted:#e5e5e5;--action:#222;--on-action:#fff;--focus:#111;
+ --graph-grid:#ddd;--graph-axis:#555;--diagram:#fafafa;--r:8px;--shadow:none;
+ --boundary:#555;--core:#353535;--core-text:#fff;--coat:#ddd;--hatch:#555;--diagram-stroke:#222;
+ --air:#333;--curve:#171717;--reference:#555;--target:#333;--critical:#222;--breakeven:#333;--point:#111;
+ --hero-air:#eee;--hero-outline:#fff;--hero-coat:#ddd;--hero-hatch:#555;
+}
+html body{background:var(--paper);color:var(--ink);font-family:var(--font)}
+.theme-control{display:flex;gap:7px;align-items:center;white-space:nowrap;font-size:12px;font-weight:650}
+.theme-control select{font:inherit;width:auto;max-width:100%;padding:7px 9px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.theme-control select:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[data-theme="engineering"] .theme-control select{border-color:var(--graph-axis)}
+/* Catalogue */
+body.catalogue header,body.catalogue .feature,body.catalogue .upcoming article{background:var(--surface)}
+body.catalogue .head{flex-wrap:wrap}
+body.catalogue .head nav{align-items:center;flex-wrap:wrap}
+body.catalogue .hero{background:var(--header);color:var(--header-text)}
+body.catalogue .hero p,body.catalogue .hero figure,body.catalogue .kicker{color:var(--header-muted)}
+body.catalogue .feature-visual,body.catalogue .edu{background:var(--subtle);border-color:var(--line)}
+body.catalogue .badge{color:var(--teal);background:var(--teal2)}
+body.catalogue .badge .dot{background:var(--teal)}
+body.catalogue .cta{background:var(--action);color:var(--on-action);border-color:var(--action)}
+body.catalogue .cta:hover{filter:brightness(.92)}
+body.catalogue .cta.secondary{background:var(--surface);color:var(--teal);border-color:var(--line)}
+body.catalogue .hero .cta{background:var(--action);color:var(--on-action);border-color:var(--action)}
+body.catalogue .feature,body.catalogue .upcoming article,body.catalogue .edu{box-shadow:var(--shadow)}
+/* Shared game surfaces */
+body.game header.top{background:var(--header);color:var(--header-text)}
+body.game .brand span{color:var(--header-muted)}
+body.game .topactions button{color:var(--header-text)}
+body.game .panel,body.game .brief,body.game .mode-switch,body.game .missionnav .num,
+body.game dialog,body.game button,body.game input,body.game select,body.game textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}
+body.game .topactions button{background:transparent;border-color:var(--graph-axis);color:var(--header-text)}
+body.game .topactions .theme-control{color:var(--header-text)}
+body.game .primary,body.game .dark,body.game .mode-switch button.active{background:var(--action);border-color:var(--action);color:var(--on-action)}
+body.game .missionnav.active,body.game .phase button.active{background:var(--teal2);border-color:var(--teal)}
+body.game .missionnav .num,body.game .phase button.active{color:var(--teal)}
+body.game .target,body.game .geom div,body.game .resultnote,body.game .pending,body.game .feedback,body.game .badge,body.game .log th{background:var(--subtle)}
+body.game .badge.blue{background:var(--blue2);color:var(--blue)}
+body.game .badge.good,body.game .resultnote.good,body.game .feedback.good,body.game .completed{background:var(--teal2);color:var(--teal)}
+body.game .badge.warn,body.game .resultnote.warn,body.game .feedback.warn,body.game .notice{background:var(--amber2);color:var(--amber)}
+body.game .metric.primarymetric{background:var(--teal2);border-color:var(--line)}
+body.game .diagram-wrap{background:var(--diagram);border-color:var(--line)}
+body.game #toast{background:var(--header);color:var(--header-text)}
+body.game .button.danger,body.game button.danger{color:var(--red)}
+body.game .theme-control select{background:var(--surface);color:var(--ink);border-color:var(--line)}
+body.game .topactions{align-items:center}
+body.game .missionnav,body.game .panel,body.game .brief{box-shadow:var(--shadow)}
+body.game button:not(:disabled):hover{border-color:var(--teal)}
+:root[data-theme="classroom"] body.game{font-size:16px}
+:root[data-theme="classroom"] body.game .panelhead h2{font-size:19px}
+:root[data-theme="classroom"] body.game .chart{height:260px}
+:root[data-theme="classroom"] body.game .diagram-wrap canvas{height:300px}
+:root[data-theme="classroom"] body.catalogue .hero h1{letter-spacing:-.035em}
+@media(max-width:760px){.theme-control{flex-wrap:wrap}body.catalogue .head nav{row-gap:10px}}
+
+/* Accessibility: colour is supplementary, never the sole encoding. */
+body.game button,body.game input:not([type=radio]):not([type=range]),body.game select,
+body.game textarea,body.game .choice span,body.game .theme-control select,
+body.catalogue .theme-control select,body.catalogue .cta.secondary{border-color:var(--boundary)}
+body.game .topactions button{border-color:var(--header-muted)}
+body.game .topactions .theme-control select{border-color:var(--boundary)}
+body.game .missionnav.active,body.game .phase button.active,body.game .choice input:checked + span{outline:2px solid var(--teal);outline-offset:-3px;font-weight:750}
+body.game .choice input:checked + span::after{content:" ✓";font-weight:800}
+body.game .choice input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
+body.game .mode-switch button.active{box-shadow:inset 0 -3px var(--on-action)}
+body.game .topactions button:focus-visible,body.catalogue .hero a:focus-visible{outline-color:var(--header-text)}
+body.game input[type=range]{appearance:none;background:transparent;height:24px;border:0}
+body.game input[type=range]::-webkit-slider-runnable-track{background:var(--surface);border:1px solid var(--boundary);border-radius:8px;height:8px}
+body.game input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--action);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--boundary);width:18px;height:18px;border-radius:50%;margin-top:-6px}
+body.game input[type=range]::-moz-range-track{background:var(--surface);border:1px solid var(--boundary);border-radius:8px;height:7px}
+body.game input[type=range]::-moz-range-thumb{background:var(--action);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--boundary);width:15px;height:15px;border-radius:50%}
+body.game .s-hot{background:var(--core);border:1px solid var(--diagram-stroke);width:13px;height:13px;border-radius:50%}
+body.game .s-ins,.res-conduction{background:repeating-linear-gradient(135deg,var(--coat) 0 4px,var(--hatch) 4px 6px);border:1px solid var(--boundary)}
+body.game .s-conv{background:none;color:var(--air);font-size:16px;line-height:1;width:auto;height:auto}
+body.game .res-convection{background:var(--air)}
+body.game .bar{height:15px;border:1px solid var(--boundary)}
+body.game .temperature{background:linear-gradient(90deg,#222,#868686,#ddd);border:1px solid var(--boundary)}
+body.game .inscol{color:var(--amber)}
+body.game .convcol{color:var(--blue)}
+body.game .feedback.good{border-left:4px solid var(--teal)}
+body.game .feedback.warn{border-left:4px dashed var(--amber)}
+body.game .error:not(:empty){border-left:3px solid var(--red);padding-left:7px;font-weight:650}
+.chart-key{display:inline-block;flex:none;width:24px;height:10px;position:relative;vertical-align:middle}
+.chart-key::after{content:"";display:block;position:absolute;left:0;right:0;top:4px;border-top:2px solid var(--curve)}
+.chart-key.reference::after{border-top:2px dashed var(--reference)}
+.chart-key.target::after{border-top:3px double var(--target)}
+.chart-key.critical::after{border-top:2px dotted var(--critical)}
+.chart-key.breakeven::after{border-top:2px dashed var(--breakeven)}
+.chart-key.point::after,.chart-key.trial::after{left:8px;right:auto;top:0;width:9px;height:9px;border:2px solid var(--point);border-radius:50%;background:var(--point)}
+.chart-key.trial::after{background:var(--surface);border-radius:1px}
+body.game .data-details{margin-top:12px}
+body.game .data-details summary{cursor:pointer;font-weight:650;color:var(--ink)}
+body.game .data-details table{width:100%;border-collapse:collapse;font-size:12px}
+body.game .data-details th,body.game .data-details td{text-align:right;padding:4px;border-bottom:1px solid var(--line)}
+body.game .data-details th:first-child,body.game .data-details td:first-child{text-align:left}
+:root[data-theme="monochrome"] body.game .chart{height:260px}
+@media(forced-colors:active){body.game .choice input:checked+span,body.game .missionnav.active,body.game .phase button.active{outline:3px solid Highlight}body.game .mode-switch button.active{border:2px solid Highlight}}
+body.catalogue .hero .cta{border-color:var(--header-text)}
+.chart-key.target::after{border:0;height:2px;background:repeating-linear-gradient(90deg,var(--target) 0 9px,transparent 9px 12px,var(--target) 12px 14px,transparent 14px 17px)}
+.chart-key.breakeven::after{border:0;height:2px;background:repeating-linear-gradient(90deg,var(--breakeven) 0 9px,transparent 9px 13px)}
+body.game .mode-switch button.active{border-color:var(--action)}
+body.game .choice span{min-height:38px}
+/* A draft is a geometric preview, not a new experiment. */
+body.game .design-comparison{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+body.game .design-comparison>div{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--subtle)}
+body.game .design-comparison span{font-size:12px;color:var(--muted);display:block}
+body.game .design-comparison strong{font-size:18px;font-variant-numeric:tabular-nums;display:block}
+body.game .design-comparison.is-pending>div:nth-child(2){border:2px solid var(--boundary);padding:7px 9px}
+body.game .design-comparison p{grid-column:1/-1;font-weight:600;font-size:12px;color:var(--ink);margin:0}
+body.game .design-comparison.is-pending p{border-left:3px dashed var(--amber);padding-left:8px}
+body.game .response-context{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.4}
+body.game .temp-label{margin-top:12px;font-weight:650}
+body.game .previous-outline{width:15px;height:15px;border:2px dashed var(--point);border-radius:50%;display:inline-block}
+</style>
+</head><body class="game">
+<header class="top"><div class="topinner"><div class="brand">Heat Transfer Engineering Games <span>HT-G01.2 · Fundamentals · Interface V0.1</span></div><div class="topactions"><label class="theme-control" for="themePicker">Appearance <select id="themePicker"><option value="laboratory">Accessible Laboratory</option><option value="engineering">Accessible Engineering</option><option value="classroom">High-Contrast Classroom</option><option value="monochrome">Monochrome</option></select></label><button id="help">How to play</button><button id="resetGame">Reset game</button></div></div></header>
+<main class="shell"><section class="hero"><div><div class="eyebrow">Thermal engineering laboratory</div><h1>Follow the Heat</h1><p class="subtitle">Predict a heat flow. Calculate its magnitude. Account for the energy.</p></div><nav class="mode-switch" aria-label="Activity mode"><button data-mode="explore">Explore</button><button data-mode="challenge">Challenge</button><button data-mode="review">Review</button></nav></section>
+<nav class="mission-strip" id="missions" aria-label="Engineering missions"></nav><div id="main"></div><p id="storageStatus" class="statusline" role="status"></p><p class="source">Based on fundamental laws in Sukhatme, <em>A Textbook on Heat Transfer</em>, Chapter 1. Original illustrative scenarios; no experimental or CFD data. Numerical results use the stated idealised models.</p></main>
+<dialog id="helpDialog" aria-labelledby="helpTitle" style="max-width:min(540px,92vw);border-radius:var(--r);padding:23px"><h2 id="helpTitle">How to play</h2><p style="margin-top:10px">Explore any mission with editable inputs. Apply changes, predict and calculate, then commit or test without scoring. In Challenge, the inputs are fixed and each of the eight cases can be submitted once; each is worth four points. Review identifies misconceptions and exports your summary. Reset clears the challenge and restores the default parameters. Use a signed result and choose the appropriate unit. For numerical answers, a tolerance of 1% (minimum 0.01 in the base heat-transfer unit) is used; outlet temperature tolerance is based on the temperature change, with a minimum 0.1 K. No speed bonus.</p><div class="actions"><button class="primary" id="closeHelp">Close</button></div></dialog>
+<script data-shared-design="themes.js">
+/* Shared appearance preferences; independent of game progress and assessment. */
+(function(){
+ const key='heat-transfer-games-theme-v1';
+ const valid=['laboratory','engineering','classroom','monochrome'];
+ let current='laboratory';
+ try{const stored=localStorage.getItem(key);if(valid.includes(stored))current=stored}catch{}
+ const root=document.documentElement;
+ root.dataset.theme=current;
+ window.htColor=function(name){return getComputedStyle(root).getPropertyValue('--'+name).trim()};
+ window.htMark=function(ctx,x,y,type,r,color){
+  ctx.save();ctx.beginPath();ctx.lineWidth=2;ctx.strokeStyle=color;ctx.fillStyle=color;
+  if(type==='square'){ctx.rect(x-r,y-r,2*r,2*r);ctx.fillStyle=window.htColor('surface');ctx.fill();ctx.stroke()}
+  else{ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();ctx.strokeStyle=window.htColor('surface');ctx.stroke()}
+  ctx.restore();
+ };
+ function connect(){
+  const picker=document.getElementById('themePicker');
+  if(!picker)return;
+  picker.value=current;
+  picker.addEventListener('change',()=>{
+   if(!valid.includes(picker.value))return;
+   current=picker.value;root.dataset.theme=current;
+   try{localStorage.setItem(key,current)}catch{}
+   window.dispatchEvent(new Event('resize')); // redraw responsive canvas illustrations
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',connect);else connect();
+})();
+</script>
+<script>"use strict";
+const SIGMA=5.670374419e-8;
+const P=(key,label,unit,value,min,max,step)=>({key,label,unit,value,min,max,step});
+const T=(key,label,value)=>P(key,label,"°C",value,-50,500,5);
+const A=(value=1)=>P("A","Area","m²",value,.1,5,.1);
+const eqs=[
+ "Q̇ = kA(T₁ − T₂)/L",
+ "Q̇ = hA(Tₛ − T∞)",
+ "Eᵦ = σT⁴",
+ "Q̇ = εσA(Tₛ⁴ − Tₛᵤᵣ⁴)",
+ "Q̇total = Q̇conv + Q̇rad",
+ "dE/dt = Q̇in − Q̇out",
+ "Q̇ = ṁ cₚ(Tout − Tin)"
+];
+const cases=[
+ {id:"units",mission:1,title:"The Unit Inspector",scenario:"Prepare the instruments for a thermal investigation. Match each quantity with its SI unit.",assume:"Heat transfer rate is energy transferred per unit time; flux is rate per area.",unitQuestions:[
+ {label:"Heat energy, Q",options:["W","J","W/m²","K"],correct:"J",why:"Heat is transferred energy, measured in joules."},
+ {label:"Heat transfer rate, Q̇",options:["J","W/m²","W","J/K"],correct:"W",why:"Power is energy per time: 1 W = 1 J/s."},
+ {label:"Conductivity k and convection coefficient h (respectively)",options:["W/(m²·K), W/(m·K)","W/m, W/K","W/(m·K), W/(m²·K)","J/(kg·K), W/(m·K)"],correct:"W/(m·K), W/(m²·K)",why:"Fourier’s law relates flux to temperature gradient; Newton’s cooling law relates flux to a temperature difference."},
+ {label:"Heat flux, q″",options:["W/m²","W","J/m²","W/(m·K)"],correct:"W/m²",why:"Heat flux is the heat rate divided by area."}]},
+ {id:"wall",mission:2,title:"Through the Wall",scenario:"A homogeneous plane wall separates two prescribed surface temperatures. Find the signed heat rate from side 1 towards side 2.",assume:"Steady one-dimensional conduction, constant k, no internal generation; L is thickness in metres.",params:[P("k","Thermal conductivity","W/(m·K)",.8,.1,3,.1),A(),P("L","Thickness","m",.1,.02,.5,.01),T("T1","Side 1 temperature",100),T("T2","Side 2 temperature",25)],eq:0,quantity:"Signed heat rate, Q̇",units:["W","kW"],base:"W",interpret:["Increasing thickness at fixed boundary temperatures reduces the magnitude of the heat rate.","Increasing thickness increases the temperature difference imposed by the boundaries.","Heat rate is independent of thermal conductivity."],correct:0,calc:p=>p.k*p.A*(p.T1-p.T2)/p.L,signLabels:["From side 1 to side 2","From side 2 to side 1","No net heat flow"],explain:p=>`Q̇ = ${p.k} × ${p.A} × (${p.T1} − ${p.T2}) / ${p.L}`},
+ {id:"conv",mission:3,title:"Into the Fluid",scenario:"An isothermal surface exchanges heat with a fluid. Here h is supplied, not calculated from a flow correlation.",assume:"Uniform surface temperature, bulk fluid temperature and prescribed positive h; outward heat is positive.",params:[P("h","Convection coefficient","W/(m²·K)",25,5,100,5),A(.8),T("Ts","Surface temperature",75),T("Tf","Fluid temperature",25)],eq:1,quantity:"Signed convection heat rate, Q̇",units:["W","kW"],base:"W",interpret:["h is a universal fluid material property.","At fixed temperatures, doubling h doubles the magnitude of convection heat transfer.","The fluid temperature is always equal to the surface temperature."],correct:1,calc:p=>p.h*p.A*(p.Ts-p.Tf),signLabels:["Surface to fluid","Fluid to surface","No net heat flow"],explain:p=>`Q̇ = ${p.h} × ${p.A} × (${p.Ts} − ${p.Tf})`},
+ {id:"emit",mission:4,title:"Across Empty Space — emission",scenario:"A blackbody emits thermal radiation. Calculate its emissive power, not the net exchange with its surroundings.",assume:"Blackbody, absolute temperature T = °C + 273.15, Stefan–Boltzmann constant σ = 5.670374419 × 10⁻⁸ W/(m²·K⁴).",params:[T("Ts","Blackbody temperature",100)],eq:2,quantity:"Emissive power, Eᵦ",base:"W/m²",units:["W/m²","kW/m²"],interpret:["Emission is zero when the surrounding air is at the same temperature.","Emission is proportional to Celsius temperature.","Emission is proportional to the fourth power of absolute temperature."],correct:2,calc:p=>SIGMA*(p.Ts+273.15)**4,signLabels:["Positive emission","Negative emission","Zero emission"],explain:p=>`Eᵦ = σ × (${p.Ts} + 273.15)⁴`},
+ {id:"rad",mission:4,title:"Across Empty Space — net exchange",scenario:"A small diffuse-grey surface exchanges radiation with large isothermal black surroundings. Calculate the signed net outward heat rate.",assume:"Effective view factor one, nonparticipating medium; ε applies to emission and absorption in this idealised model. Use absolute temperatures.",params:[P("e","Emissivity","",.8,0,1,.05),A(.5),T("Ts","Surface temperature",100),T("Tr","Surroundings temperature",25)],eq:3,quantity:"Signed net radiative heat rate, Q̇",base:"W",units:["W","kW"],interpret:["Equal surface and surroundings temperatures give zero net exchange, even though both emit.","Radiation requires moving air.","Net radiation depends on the fourth power of the Celsius temperature."],correct:0,calc:p=>p.e*SIGMA*p.A*((p.Ts+273.15)**4-(p.Tr+273.15)**4),signLabels:["Surface to surroundings","Surroundings to surface","No net exchange"],explain:p=>`Q̇ = ${p.e} × σ × ${p.A} × [(${p.Ts} + 273.15)⁴ − (${p.Tr} + 273.15)⁴]`},
+ {id:"combined",mission:5,title:"Multiple Escape Routes",scenario:"An isothermal surface exchanges heat simultaneously with air and large black surroundings. Find the net outward rate.",assume:"Prescribed temperatures; convection and radiation are parallel paths from the same area, with inward contributions negative.",params:[P("h","Convection coefficient","W/(m²·K)",12,0,100,2),P("e","Emissivity","",.8,0,1,.05),A(1),T("Ts","Surface temperature",80),T("Tf","Air temperature",25),T("Tr","Surroundings temperature",40)],eq:4,quantity:"Total signed outward heat rate",base:"W",units:["W","kW"],interpret:["Add a separate microscopic conduction term for the convection boundary layer.","Add signed convection and radiation rates; one path can oppose the other.","Use only whichever pathway is larger."],correct:1,parts:p=>[p.h*p.A*(p.Ts-p.Tf),p.e*SIGMA*p.A*((p.Ts+273.15)**4-(p.Tr+273.15)**4)],calc:p=>p.h*p.A*(p.Ts-p.Tf)+p.e*SIGMA*p.A*((p.Ts+273.15)**4-(p.Tr+273.15)**4),signLabels:["Net outward","Net inward","Zero net exchange"],explain:p=>`Q̇total = ${p.h} × ${p.A} × (${p.Ts} − ${p.Tf}) + ${p.e} × σ × ${p.A} × [(${p.Ts}+273.15)⁴ − (${p.Tr}+273.15)⁴]`},
+ {id:"balance",mission:6,title:"The Missing Energy — accumulation",scenario:"A closed thermal store receives heat from one boundary and loses heat through another. Determine the instantaneous energy accumulation rate.",assume:"Fixed closed system; no work, mass transfer or other energy interactions. The given rates are nonnegative magnitudes.",params:[P("in","Inward heat rate","W",500,0,1500,50),P("out","Outward heat rate","W",350,0,1500,50)],eq:5,quantity:"Signed accumulation rate, dE/dt",base:"W",units:["W","kW"],interpret:["A positive accumulation rate always means the system is at steady state.","The energy balance requires heat input to equal heat output at every instant.","Zero accumulation means input equals output; nonzero accumulation changes stored energy."],correct:2,calc:p=>p.in-p.out,signLabels:["Stored energy increases","Stored energy decreases","Stored energy is constant"],explain:p=>`dE/dt = ${p.in} − ${p.out}`},
+ {id:"flow",mission:6,title:"The Missing Energy — steady flow",scenario:"Fluid flows through a heater or cooler at steady state. Calculate the outlet temperature using the supplied signed heat rate.",assume:"One inlet and outlet, constant cₚ, no shaft work, negligible kinetic and potential energy changes, single-phase illustrative fluid model. Negative heat rate means cooling.",params:[P("Q","Heat rate into fluid","W",2500,-5000,5000,250),P("m","Mass flow rate","kg/s",.1,.05,.5,.05),P("cp","Specific heat","J/(kg·K)",1000,1000,4200,100),P("Tin","Inlet temperature","°C",40,10,80,5)],eq:6,quantity:"Outlet temperature, Tout",base:"°C",units:["°C","K"],interpret:["At fixed Q̇ and cₚ, increasing mass flow reduces the magnitude of the temperature change.","The outlet temperature change is independent of mass flow.","Positive heat transfer into the fluid lowers its temperature."],correct:0,calc:p=>p.Tin+p.Q/(p.m*p.cp),sign:p=>Math.sign(p.Q),signLabels:["Outlet warmer than inlet","Outlet cooler than inlet","Outlet unchanged"],explain:p=>`Tout = ${p.Tin} + ${p.Q} / (${p.m} × ${p.cp})`}
+];
+const missions=["The Unit Inspector","Through the Wall","Into the Fluid","Across Empty Space","Multiple Escape Routes","The Missing Energy"];
+function defaults(c){return Object.fromEntries((c.params||[]).map(x=>[x.key,x.value]))}
+function validParams(c,p){return (c.params||[]).every(x=>Number.isFinite(p[x.key])&&p[x.key]>=x.min-1e-10&&p[x.key]<=x.max+1e-10)}
+function expected(c,p){let result=c.calc(p);let sign=c.sign?c.sign(p):Math.abs(result)<1e-10?0:Math.sign(result);return {result,sign: sign>0?0:sign<0?1:2}}
+function convert(c,value,unit){if(unit===c.base)return value;if(c.base==="°C"&&unit==="K")return value-273.15;if(c.units.includes(unit)&&unit.startsWith("kW"))return value*1000;return NaN}
+function assess(c,p,a){
+ if(c.unitQuestions){const checks=c.unitQuestions.map((q,i)=>a[i]===q.correct);return {checks,score:checks.filter(Boolean).length}}
+ const e=expected(c,p),v=convert(c,Number(a.value),a.unit); // tolerance in base units; temperature tolerance uses the temperature rise or fall
+ const tol=c.base==="°C"?Math.max(.1,.01*Math.abs(e.result-p.Tin)):Math.max(.01,.01*Math.abs(e.result));
+ const checks=[a.sign===e.sign,a.eq===c.eq,Number.isFinite(v)&&Math.abs(v-e.result)<=tol,a.interpret===c.correct];
+ return {checks,score:checks.filter(Boolean).length,result:e.result,tol,sign:e.sign};
+}
+function validAnswer(c,a){if(c.unitQuestions)return Array.isArray(a)&&a.length===4&&a.every((v,i)=>c.unitQuestions[i].options.includes(v));return a&&[0,1,2].includes(a.sign)&&Number.isInteger(a.eq)&&a.eq>=0&&a.eq<eqs.length&&typeof a.value==="number"&&Number.isFinite(a.value)&&c.units.includes(a.unit)&&[0,1,2].includes(a.interpret)}
+</script>
+<script>const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const fmt=n=>Number(n.toFixed(3)).toLocaleString("en-US",{maximumFractionDigits:3});
+const key="ht-g01-2-follow-the-heat-v1";
+let state={mode:"explore",index:0,log:{},explore:cases.map(defaults),practice:{}};
+function decode(data){
+ if(!data||data.v!==1||typeof data.a!=="object"||data.a===null||Array.isArray(data.a))return false;
+ let log={};for(const [k,a] of Object.entries(data.a)){const i=Number(k);if(!Number.isInteger(i)||i<0||i>=cases.length||!validAnswer(cases[i],a))return false;log[i]=a}
+ state.log=log;state.index=Number.isInteger(data.i)&&data.i>=0&&data.i<cases.length?data.i:0;state.mode=Object.keys(log).length===cases.length?"review":Object.keys(log).length?"challenge":"explore";return true;
+}
+function snapshot(){return {v:1,i:state.index,a:state.log}}
+function save(){
+ if(typeof scorm!=="undefined"&&scorm.active){scorm.saveAttempt();return}
+ try{localStorage.setItem(key,JSON.stringify(snapshot()));$("storageStatus").textContent="Progress saved in this browser."}catch{$("storageStatus").textContent="Browser storage unavailable; export your review before closing."}
+}
+function load(){if(typeof scorm!=="undefined"&&scorm.active)return;try{const raw=localStorage.getItem(key);if(raw)decode(JSON.parse(raw))}catch{}}
+function score(){return Object.entries(state.log).reduce((n,[i,a])=>n+assess(cases[i],defaults(cases[i]),a).score,0)}
+function count(){return Object.keys(state.log).length}
+function choose(i){state.index=i;if(state.mode==="challenge")save();render()}
+function setMode(mode){if(mode==="challenge"&&state.mode!=="challenge"&&state.log[state.index]){const next=cases.findIndex((_,i)=>!(i in state.log));if(next>=0)state.index=next}state.mode=mode;render()}
+function reset(){if(!confirm("Reset the entire game? This clears all challenge results and restores exploration defaults."))return;state={mode:"explore",index:0,log:{},explore:cases.map(defaults),practice:{}};save();render()}
+function optionsHTML(values,selected){return '<option value="">Select an answer</option>'+values.map((v,i)=>'<option value="'+i+'" '+(selected===i?'selected':'')+'>'+esc(v)+'</option>').join("")}
+function field(id,label,options,value){return '<div class="field"><label for="'+id+'">'+esc(label)+'</label><select id="'+id+'" required>'+optionsHTML(options,value)+'</select></div>'}
+function unitField(id,q,a){return field(id,q.label,q.options,a===undefined?undefined:q.options.indexOf(a))}
+function diagram(c,p,reveal){
+ const head='<svg viewBox="0 0 600 260" role="img" aria-label="'+esc(c.title)+' schematic; '+(reveal?'heat flow or energy response shown':'predict response before reveal')+'"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="var(--air)"/></marker><marker id="radarr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="var(--target)"/></marker></defs><rect width="600" height="260" fill="var(--diagram)"/>';
+ const txt=(x,y,s,size=16,color="var(--ink)")=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" font-weight="650" fill="'+color+'">'+esc(s)+'</text>';
+ const box=(x,y,w,h,fill="var(--surface)")=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="'+fill+'" stroke="var(--boundary)" stroke-width="2"/>';
+ const arrow=(x,y,x2,y2,rad=false)=>'<path d="M'+x+' '+y+' L'+x2+' '+y2+'" stroke="'+(rad?'var(--target)':'var(--air)')+'" stroke-width="3" stroke-dasharray="'+(rad?'6 5':'none')+'" fill="none" marker-end="url(#'+(rad?'radarr':'arr')+')"/>';
+ const dir=(x,y,x2,y2,value,rad=false)=>!reveal||Math.abs(value)<1e-10?'':value>0?arrow(x,y,x2,y2,rad):arrow(x2,y2,x,y,rad);
+ let s=head;
+ if(c.id==="units"){s+=box(28,48,260,164)+box(312,48,260,164)+txt(158,94,"Energy, Q",23)+txt(158,128,"Heat over a duration")+txt(442,94,"Rate, Q̇",23)+txt(442,128,"Heat per unit time")+txt(158,176,"↔ Duration")+txt(442,176,"↔ Area gives flux");}
+ else if(c.id==="wall"){
+  let w=70+160*(p.L-.02)/.48; s+=box(300-w/2,48,w,165,"var(--coat)")+txt(100,80,"Side 1")+txt(100,109,fmt(p.T1)+" °C",20)+txt(500,80,"Side 2")+txt(500,109,fmt(p.T2)+" °C",20)+txt(300,80,"Wall",18,"#222")+txt(300,194,"L = "+fmt(p.L)+" m",15,"#222")+dir(165,133,435,133,c.calc(p))+txt(300,240,reveal?(Math.abs(c.calc(p))<1e-10?"No net heat flow":"Signed direction shown"):"Positive direction: side 1 → side 2",14);
+ }else if(c.id==="balance"){
+  s+=box(190,56,220,150)+txt(300,95,"Closed system",20)+txt(300,136,reveal?"dE/dt = "+fmt(c.calc(p))+" W":"dE/dt = ?",19)+arrow(25,125,185,125)+arrow(415,125,575,125)+txt(103,98,"In: "+p.in+" W")+txt(495,98,"Out: "+p.out+" W")+txt(300,238,"No work or mass transfer",14);
+ }else if(c.id==="flow"){
+  s+=box(197,85,206,108)+txt(300,123,"Steady-flow device",18)+txt(300,157,"ṁ = "+p.m+" kg/s")+arrow(16,139,192,139)+arrow(408,139,584,139)+txt(98,110,"In: "+p.Tin+" °C")+txt(505,110,reveal?"Out: "+fmt(c.calc(p))+" °C":"Tout = ?")+dir(300,13,300,80,p.Q)+txt(422,35,"Q̇ = "+p.Q+" W",14)+txt(300,233,"Mass and energy balance",14)
+ }else{
+  s+=box(38,53,170,156,"var(--core)")+txt(123,95,c.id==="emit"?"Blackbody":"Surface",20,"var(--core-text)")+txt(123,127,fmt(p.Ts)+" °C",21,"var(--core-text)");
+  if(c.id==="emit"){s+=txt(430,100,"Emitted radiation",18)+txt(430,133,"Eᵦ = "+(reveal?fmt(c.calc(p))+" W/m²":"?"),17)+dir(212,155,545,155,c.calc(p),true)}
+  else if(c.id==="combined"){s+=box(394,26,174,87)+box(394,148,174,87)+txt(481,53,"Fluid")+txt(481,84,p.Tf+" °C",19)+txt(481,177,"Surroundings")+txt(481,209,p.Tr+" °C",19);let [cv,rv]=c.parts(p);s+=dir(213,83,389,70,cv)+dir(213,173,389,191,rv,true)+txt(300,60,"Convection",14)+txt(300,215,"Radiation",14)}
+  else{const rad=c.id==="rad";s+=box(394,53,174,156)+txt(481,95,rad?"Surroundings":"Fluid",18)+txt(481,127,(rad?p.Tr:p.Tf)+" °C",21)+dir(214,147,389,147,c.calc(p),rad)+txt(300,108,rad?"Radiation":"Convection",14)+txt(300,238,"Outward heat rate is positive",14)}
+ }
+ return s+"</svg>";
+}
+function renderNav(){
+ document.querySelectorAll("[data-mode]").forEach(b=>{b.classList.toggle("active",b.dataset.mode===state.mode);b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode))});
+ const nav=$("missions");nav.hidden=state.mode==="review";if(nav.hidden)return;
+ nav.innerHTML=missions.map((m,j)=>{let idx=cases.map((c,i)=>c.mission===j+1?i:-1).filter(i=>i>=0),n=idx.filter(i=>i in state.log).length,active=cases[state.index].mission===j+1;return '<button class="missionnav '+(active?"active":"")+'" data-mission="'+j+'" aria-pressed="'+active+'"><span class="num">M'+(j+1)+'</span>'+esc(m)+'<small>'+ (state.mode==="challenge"?n+"/"+idx.length+" completed":idx.length+" case"+(idx.length>1?"s":""))+'</small></button>'}).join("");
+ nav.querySelectorAll("[data-mission]").forEach(b=>b.onclick=()=>{const indices=cases.map((c,i)=>c.mission===Number(b.dataset.mission)+1?i:-1).filter(i=>i>=0);choose(state.mode==="challenge"?(indices.find(i=>!(i in state.log))??indices[0]):indices[0])});
+}
+function render(){
+ renderNav();if(state.mode==="review"){renderReview();return}
+ const i=state.index,c=cases[i],challenge=state.mode==="challenge",p=challenge?defaults(c):state.explore[i];
+ const result=challenge?state.log[i]!==undefined?{answer:state.log[i]}:null:state.practice[i];
+ const revealed=!!result,a=result?.answer;let similar=cases.map((v,j)=>v.mission===c.mission?j:-1).filter(j=>j>=0);
+ let fields=c.unitQuestions?c.unitQuestions.map((q,j)=>unitField("unit"+j,q,a?.[j])).join(""):field("pred","1 · Predict the physical response",c.signLabels,a?.sign)+field("equation","2 · Select the governing law",eqs,a?.eq)+'<div class="field"><label for="value">3 · Calculate '+esc(c.quantity)+'</label><div class="number"><input id="value" type="number" step="any" required placeholder="Your signed value" value="'+(a?.value??"")+'"><select id="answerUnit" aria-label="Result unit">'+c.units.map(v=>'<option '+(a?.unit===v?'selected':'')+'>'+esc(v)+'</option>').join("")+'</select></div></div>'+field("interpret","4 · Interpret the model",c.interpret,a?.interpret);
+ const parameters=(c.params||[]).map(x=>'<div class="param">'+(challenge?'<span class="param-label">':'<label for="p_'+x.key+'">')+esc(x.label)+' '+(x.unit?'('+esc(x.unit)+')':'')+(challenge?'</span>':'</label>')+(challenge?'<strong>'+fmt(p[x.key])+'</strong>':'<input id="p_'+x.key+'" data-param="'+x.key+'" type="number" min="'+x.min+'" max="'+x.max+'" step="'+x.step+'" value="'+p[x.key]+'"><small>'+x.min+' to '+x.max+'</small>')+'</div>').join("");
+ $("main").innerHTML=(similar.length>1?'<div class="subcases" aria-label="Mission cases">'+similar.map(j=>'<button data-case="'+j+'" aria-pressed="'+(j===i)+'">'+esc(cases[j].title.split(" — ")[1])+(j in state.log&&challenge?' · Completed':'')+'</button>').join("")+'</div>':'')+
+ '<section class="brief"><div><div class="eyebrow">Mission '+c.mission+' · Case '+(i+1)+' of '+cases.length+'</div><h2>'+esc(c.title)+'</h2><p>'+esc(c.scenario)+'</p></div><span class="badge '+(challenge?'blue':'')+'">'+(challenge?count()+"/"+cases.length+" cases · "+score()+"/32 points":"Explore · practice only")+'</span></section>'+
+ '<div class="work"><section class="panel"><div class="panelhead"><h2>Thermal system</h2><span class="badge">'+(revealed?"Tested":"Proposed")+'</span></div><div class="diagram-wrap" id="schematic">'+diagram(c,p,revealed)+'</div><p class="diagram-caption">Schematic only · not a computed temperature or flow field.</p>'+(parameters?'<div class="parameters">'+parameters+'</div>':'')+'<p class="assumption">'+esc(c.assume)+'</p>'+(!challenge&&parameters?'<div class="actions"><button id="applyParams">Apply parameters</button><button id="resetParams">Reset parameters</button></div><p class="invalid" id="paramError" role="status"></p>':'')+'<details><summary>Reference and unit relations</summary><div class="equations">'+eqs.map(e=>'<div>'+esc(e)+'</div>').join("")+'<div>q″ = Q̇/A · Q = Q̇ Δt for constant rate · 1 kW = 1000 W</div><div>T(K) = T(°C) + 273.15 · σ = 5.670374419 × 10⁻⁸ W/(m²·K⁴)</div></div></details></section>'+
+ '<section class="panel"><div class="panelhead"><h2>Prediction and calculation</h2><span class="badge">'+(a?"Submitted":"Awaiting prediction")+'</span></div><form id="answerForm"><div class="qset">'+fields+'</div><div class="actions">'+(!revealed?'<button class="primary" type="submit">Commit &amp; test</button>':'')+(!challenge&&!revealed&&!c.unitQuestions?'<button type="button" id="directTest">Test without scoring</button>':'')+'</div></form><div id="feedback" aria-live="polite"></div></section></div>';
+ document.querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>choose(Number(b.dataset.case)));
+ // Parameter edits are not applied until explicitly committed; prevent using stale values.
+ if(!challenge&&parameters){
+  const dirty=()=>{let b=[...document.querySelectorAll("[data-param]")].some(x=>Number(x.value)!==p[x.dataset.param]||!x.value);$("paramError").textContent=b?"Apply your parameter changes before testing.":"";document.querySelectorAll("#answerForm button").forEach(x=>x.disabled=b);};
+  document.querySelectorAll("[data-param]").forEach(x=>x.addEventListener("input",dirty));
+  $("applyParams").onclick=()=>{let np={};for(const el of document.querySelectorAll("[data-param]")){if(!el.value||!el.checkValidity()){el.reportValidity();return}np[el.dataset.param]=Number(el.value)}if(!validParams(c,np)){$("paramError").textContent="Values must be within the stated ranges.";return}state.explore[i]=np;delete state.practice[i];render()};
+  $("resetParams").onclick=()=>{state.explore[i]=defaults(c);delete state.practice[i];render()};
+ }
+ if(revealed){$("answerForm").querySelectorAll("input,select").forEach(el=>el.disabled=true);showFeedback(c,p,a,challenge);return}
+ $("answerForm").onsubmit=e=>{e.preventDefault();let a=c.unitQuestions?c.unitQuestions.map((q,j)=>q.options[Number($("unit"+j).value)]):{sign:Number($("pred").value),eq:Number($("equation").value),value:Number($("value").value),unit:$("answerUnit").value,interpret:Number($("interpret").value)};if(!validAnswer(c,a))return;if(challenge){state.log[i]=a;save()}else state.practice[i]={answer:a};render()};
+ if($("directTest"))$("directTest").onclick=()=>{state.practice[i]={answer:null};render()};
+}
+function showFeedback(c,p,a,challenge){
+ let html="",r=a?assess(c,p,a):null;
+ if(c.unitQuestions){html=c.unitQuestions.map((q,j)=>'<div class="criterion"><strong>'+esc(q.label)+'</strong><strong class="'+(r.checks[j]?'good':'warn')+'">'+(r.checks[j]?'Correct':'Review')+'</strong><p>Expected: '+esc(q.correct)+'. '+esc(q.why)+'</p></div>').join("")}
+ else{
+  let e=expected(c,p);html='<div class="metric"><span class="quiet">'+esc(c.quantity)+'</span><br><strong>'+fmt(e.result)+' '+esc(c.base)+'</strong></div><div class="calculation">'+esc(c.explain(p))+'</div>';
+  if(c.parts){const [cv,rv]=c.parts(p);html+='<p class="calculation">Convection: '+fmt(cv)+' W · Radiation: '+fmt(rv)+' W · Sum: '+fmt(cv+rv)+' W</p>'}
+  let details=[c.signLabels[e.sign],eqs[c.eq],fmt(e.result)+" "+c.base+(a?" · Your result: "+fmt(a.value)+" "+a.unit+" · Tolerance ±"+fmt(r.tol)+" "+(c.base==="°C"?"K":c.base):""),c.interpret[c.correct]];
+  let labels=["Physical prediction","Governing law","Numerical result","Physical interpretation"];
+  html+=details.map((v,j)=>'<div class="criterion"><strong>'+labels[j]+'</strong>'+(r?'<strong class="'+(r.checks[j]?'good':'warn')+'">'+(r.checks[j]?'Correct':'Review')+'</strong>':'')+'<p>'+esc(v)+'</p></div>').join("");
+ }
+ $("feedback").innerHTML='<div class="result"><h3>'+(r?r.score+" / 4 criteria correct":"Model response · unscored")+'</h3>'+html+'</div><div class="actions">'+(challenge?'<button class="primary" id="nextCase">'+(count()===cases.length?"Finish & review":"Next uncompleted case")+'</button>':'<button class="primary" id="tryAgain">Try another prediction</button>')+'</div>';
+ if(challenge)$("nextCase").onclick=()=>{let order=Array.from({length:cases.length},(_,j)=>(state.index+1+j)%cases.length),next=order.find(j=>!(j in state.log));if(next===undefined)setMode("review");else choose(next)};
+ else $("tryAgain").onclick=()=>{delete state.practice[state.index];render()};
+}
+function reviewText(){return ["HT-G01.2 — Follow the Heat · V0.1","Completed "+count()+"/"+cases.length,"Score "+score()+"/32",...cases.map((c,i)=>{let a=state.log[i];return c.title+": "+(a?assess(c,defaults(c),a).score+"/4":"Not attempted")})].join("\n")}
+function renderReview(){
+ let totals=[0,0,0,0],n=0;for(const [k,a] of Object.entries(state.log)){const c=cases[k];if(c.unitQuestions)continue;n++;assess(c,defaults(c),a).checks.forEach((v,j)=>totals[j]+=Number(v))}
+ $("main").innerHTML='<section class="panel"><div class="panelhead"><h2>'+ (count()===cases.length?"Challenge completed":"Learning review")+'</h2><span class="badge blue">Challenge only</span></div><div class="score-grid"><div><span>Cases completed</span><strong>'+count()+'/'+cases.length+'</strong></div><div><span>Points earned</span><strong>'+score()+'/32</strong></div><div><span>Overall score</span><strong>'+Math.round(score()/32*100)+'%</strong></div></div><h3>Quantitative skill profile</h3><p class="coverage">Based on '+n+' submitted quantitative cases; unit inspection is assessed separately.</p><div class="parameters">'+["Prediction","Governing law","Numerical accuracy","Interpretation"].map((v,j)=>'<div class="param"><small>'+v+'</small><strong>'+totals[j]+'/'+n+'</strong></div>').join("")+'</div><h3 style="margin:18px 0 8px">Case-by-case review</h3>'+cases.map((c,i)=>{let a=state.log[i],r=a?assess(c,defaults(c),a):null;let labels=c.unitQuestions?c.unitQuestions.map(x=>x.label):["Prediction","Governing law","Numerical result","Interpretation"];return '<div class="review-row"><div><strong>'+esc(c.title)+'</strong><p>'+(r?(r.score===4?"All criteria correct":"Revisit: "+esc(labels.filter((_,j)=>!r.checks[j]).join(", "))):"Not attempted")+'</p></div><button data-review="'+i+'">'+(r?r.score+"/4":"Start")+'</button></div>'}).join("")+'<div class="actions"><button class="primary" id="continue">'+(count()===cases.length?"Revisit challenge":"Continue challenge")+'</button><button id="exportReview">Export review</button></div></section>';
+ document.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>{state.mode="challenge";choose(Number(b.dataset.review))});
+ $("continue").onclick=()=>{let next=cases.findIndex((_,i)=>!(i in state.log));state.mode="challenge";choose(next<0?0:next)};
+ $("exportReview").onclick=()=>{const url=URL.createObjectURL(new Blob([reviewText()],{type:"text/plain"}));let a=document.createElement("a");a.href=url;a.download="HT-G01.2_Review.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+}
+function init(){load();if(typeof scorm!=="undefined")scorm.init();document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$("resetGame").onclick=reset;$("help").onclick=()=>{$("helpDialog").showModal()};$("closeHelp").onclick=()=>{$("helpDialog").close()};render()}
+</script>
+
+<script>init();</script></body></html>
