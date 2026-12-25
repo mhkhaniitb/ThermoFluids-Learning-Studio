@@ -23,6 +23,18 @@
   "scorm": "heat-transfer/scorm/HT-G01.1-Thermal-Detective-SCORM-1.2.zip"
   },
   {
+  "id": "HT-G01.2",
+  "title": "Follow the Heat",
+  "domain": "heat-transfer",
+  "category": "concepts",
+  "order": 6,
+  "version": "0.1",
+  "status": "available",
+  "description": "Predict heat-flow direction, apply fundamental heat-transfer laws and interpret signed rates, fluxes and energy balances across six missions.",
+  "file": "heat-transfer/concepts/HT-G01.2-Follow-the-Heat.html",
+  "scorm": "heat-transfer/scorm/HT-G01.2-Follow-the-Heat-SCORM-1.2.zip"
+  }
+  {
     "id": "HT-G01",
     "title": "The Insulation Paradox",
     "domain": "heat-transfer",
